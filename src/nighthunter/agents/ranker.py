@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..core.security import sanitize_untrusted
 from ..llm.embeddings import cosine, get_embedder
+from ..llm.prompts import load_prompt
 from ..pipeline.scoring import _profile_skills, score_job
 from .base import BaseAgent
 from .schemas import ScoreVerdict
@@ -56,14 +58,14 @@ class RankerAgent(BaseAgent):
         for job, result in preliminary[:JUDGE_LIMIT]:
             if not self.ctx.budget.allow_llm() or result.get("score", 0) < 25:
                 continue
-            prompt = (
-                "Judge this job against the candidate profile. Be honest about gaps.\n"
-                f"TITLE: {job.get('title')}\nCOMPANY: {job.get('company')}\n"
-                f"JOB SKILLS: {', '.join(map(str, (job.get('skills') or [])[:15]))}\n"
-                f"JOB TEXT: {str(job.get('description',''))[:1200]}\n"
-                f"CANDIDATE SKILLS: {', '.join(_profile_skills(profile)[:20])}\n"
-                f"CANDIDATE SENIORITY: {profile.get('seniority')}\n"
-                f"RULE: never invent experience. Score 0-100 for fit."
+            prompt = load_prompt(
+                "judge",
+                title=job.get("title", ""),
+                company=job.get("company", ""),
+                skills=", ".join(map(str, (job.get("skills") or [])[:15])),
+                job_text=sanitize_untrusted(str(job.get("description", "")), 1200),
+                candidate_skills=", ".join(_profile_skills(profile)[:20]),
+                seniority=profile.get("seniority", ""),
             )
             llm = await self.ctx.router.complete_json(
                 "smart", prompt, ScoreVerdict, agent=self.name,

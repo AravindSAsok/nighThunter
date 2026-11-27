@@ -194,3 +194,19 @@ def test_mock_helpers_cover_schemas() -> None:
     payload = mock_json(Verdict, "judge this")
     assert Verdict(**payload)
     assert mock_text("judge", "judge this")
+
+
+def test_prompt_templates_load_and_fill() -> None:
+    from nighthunter.llm.prompts import PromptError, list_prompts, load_prompt
+
+    assert {"judge", "cover_letter"} <= set(list_prompts())
+    filled = load_prompt("judge", title="Senior AI Engineer", company="Aurora Labs",
+                        skills="Python", job_text="Build things", candidate_skills="Python",
+                        seniority="senior")
+    assert "Senior AI Engineer" in filled and "{title}" not in filled
+    with pytest.raises(PromptError):
+        load_prompt("judge")
+    with pytest.raises(PromptError):
+        load_prompt("../secrets")
+    with pytest.raises(PromptError):
+        load_prompt("no_such_prompt")
