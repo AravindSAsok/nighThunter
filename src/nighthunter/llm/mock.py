@@ -88,6 +88,11 @@ def _value(annotation: Any, name: str, seed: int, prompt: str, depth: int = 0) -
         items = keywords(prompt, 4) or ["python", "sql"]
         if name.endswith("s") and "skill" in name:
             return items[:3]
+        # Judge-style verdict lists must stay empty in mock mode: the rule engine
+        # already produced real gaps and red flags, and prompt keywords are not
+        # findings. Empty is honest; invented bullets are not.
+        if name in {"gaps", "red_flags", "upside"}:
+            return []
         return [item.capitalize() for item in items[:3]]
     if origin is dict or annotation is dict:
         return {}
