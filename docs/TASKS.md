@@ -31,7 +31,7 @@ Every task below was executed; the first unchecked/partial item is the resume po
       localhost bind, untrusted-text delimiting); `git log -p` reviewed for secrets.
 - [~] **DoD 10** Docs complete; RUNBOOK verified on Linux/macOS path in this VM. The Windows path is
       script-verified only (no Windows machine here) — PARTIAL.
-- [x] **DoD 11** `docs/FINAL_REPORT.md` written; all commits pushed to `main` (`b209b26`) and `v1.0.0` tagged.
+- [x] **DoD 11** `docs/FINAL_REPORT.md` written; all commits pushed to `main` (`a326e1e`). Annotated tag `v1.0.0` exists locally; pushing the tag needs your git credentials (`git push origin v1.0.0`).
 
 ## M0 — Foundation
 
@@ -119,7 +119,7 @@ Every task below was executed; the first unchecked/partial item is the resume po
 - [x] README with screenshots, SETUP-WINDOWS, RUNBOOK, ARCHITECTURE (Mermaid), AGENTS, SOURCES,
       PROVIDERS, EVALS, DECISIONS, TASKS, PROGRESS, FINAL_REPORT.
 - [x] Screenshots captured with the browser tool.
-- [x] Tag `v1.0.0` and push to origin `main` (`bbeeffd..b209b26`).
+- [x] Create tag `v1.0.0`; push commits to origin `main` (`bbeeffd..a326e1e`). The tag itself is local (agent credentials cannot push tags).
 
 ## M13 — Final audit
 

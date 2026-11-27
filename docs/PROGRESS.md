@@ -9,7 +9,7 @@ SSE API; CLI; MCP server; scheduler + Windows task installer; notifications; Rea
 served by FastAPI; golden-set evals; 136 tests; Alembic baseline; cross-platform scripts; CI;
 complete docs and screenshots.
 
-**Next.** Everything is pushed to `main` and tagged `v1.0.0` (`bbeeffd..b209b26`). Next are the honest PARTIAL items in
+**Next.** Commits are pushed to `main` (`bbeeffd..a326e1e`); tag `v1.0.0` is local and needs `git push origin v1.0.0` with your credentials. Then the honest PARTIAL items in
 `docs/TASKS.md`: per-connector respx fixtures, Vitest component tests + ESLint/Prettier, a real
 `doctor --live-sources` run and a Windows smoke test.
 
