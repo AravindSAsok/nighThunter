@@ -1,0 +1,48 @@
+# Copy to ./nighthunter.yaml to override defaults. Every field is optional.
+privacy_mode: balanced
+timezone: Asia/Kolkata
+
+hunt:
+  sources: [greenhouse, lever, ashby, remotive, remoteok, arbeitnow, jobicy, hn]
+  queries_per_source: 2
+  max_jobs_per_source: 60
+  llm_budget_calls: 120
+  http_budget_requests: 400
+  schedule_cron: "0 2 * * *"   # 02:00 local time nightly
+
+weights:
+  skills: 35
+  role: 20
+  location: 15
+  domain: 10
+  compensation: 10
+  company: 5
+  freshness: 5
+
+sources:
+  greenhouse: { enabled: true }
+  lever: { enabled: true }
+  ashby: { enabled: true }
+  workable: { enabled: true }
+  smartrecruiters: { enabled: true }
+  recruitee: { enabled: true }
+  personio: { enabled: true }
+  remotive: { enabled: true }
+  remoteok: { enabled: true }
+  arbeitnow: { enabled: true }
+  jobicy: { enabled: true }
+  himalayas: { enabled: true }
+  themuse: { enabled: true }
+  wwr: { enabled: true }
+  hn: { enabled: true }
+  adzuna: { enabled: false }
+  jooble: { enabled: false }
+  careerjet: { enabled: false }
+  jobspy: { enabled: false }   # opt-in best-effort scraper, can break / may breach terms
+
+notifications:
+  telegram: { enabled: false }
+  discord: { enabled: false }
+  ntfy: { enabled: false }
+  email: { enabled: false }
+  desktop: { enabled: false }

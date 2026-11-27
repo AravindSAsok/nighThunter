@@ -1,0 +1,145 @@
+{
+  "basics": {
+    "name": "Aarav Menon",
+    "label": "Senior AI Engineer",
+    "email": "aarav.menon@example.com",
+    "phone": "+91 90000 00000",
+    "location": {
+      "city": "Kochi",
+      "region": "Kerala",
+      "countryCode": "IN"
+    },
+    "summary": "Senior AI engineer with 7 years building production ML and LLM systems for developer and healthcare products.",
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "aaravmenon-demo",
+        "url": "https://github.com/aaravmenon-demo"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Fable Software",
+      "position": "Senior AI Engineer",
+      "startDate": "2022-04",
+      "endDate": "",
+      "location": "Remote - India",
+      "summary": "Own the retrieval and ranking stack for an AI code assistant used by 40,000 developers.",
+      "highlights": [
+        "Cut retrieval latency from 900ms to 180ms by rebuilding the vector index and prompt cache.",
+        "Shipped a RAG pipeline over 2.1M documents with measured answer accuracy of 92%.",
+        "Led migration of model serving to Kubernetes, reducing inference cost by 37%."
+      ]
+    },
+    {
+      "name": "Vela Health",
+      "position": "Machine Learning Engineer",
+      "startDate": "2019-06",
+      "endDate": "2022-03",
+      "location": "Bengaluru, India",
+      "summary": "Built clinical documentation models and the evaluation harness around them.",
+      "highlights": [
+        "Designed an evaluation harness with 1,400 labelled cases covering 12 specialties.",
+        "Reduced note-generation review time by 41% for a pilot of 60 clinicians.",
+        "Introduced MLflow tracking and reproducible training for five model families."
+      ]
+    },
+    {
+      "name": "Northwind Data",
+      "position": "Backend Engineer",
+      "startDate": "2017-07",
+      "endDate": "2019-05",
+      "location": "Kochi, India",
+      "summary": "Python services for ingestion and reporting.",
+      "highlights": [
+        "Built ingestion pipelines handling 30M events per day with 99.95% uptime.",
+        "Introduced PostgreSQL partitioning that cut reporting queries from 12s to 700ms.",
+        "Wrote the first integration test suite, raising coverage from 8% to 74%."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "National Institute of Technology, Calicut",
+      "area": "Computer Science",
+      "studyType": "B.Tech",
+      "startDate": "2013-08",
+      "endDate": "2017-05"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "level": "expert",
+      "keywords": [
+        "FastAPI",
+        "SQLAlchemy",
+        "asyncio"
+      ]
+    },
+    {
+      "name": "LLM",
+      "level": "expert",
+      "keywords": [
+        "RAG",
+        "Prompt Engineering",
+        "Fine-tuning",
+        "Evaluation"
+      ]
+    },
+    {
+      "name": "Machine Learning",
+      "level": "advanced",
+      "keywords": [
+        "PyTorch",
+        "scikit-learn",
+        "Ranking"
+      ]
+    },
+    {
+      "name": "Data Engineering",
+      "level": "advanced",
+      "keywords": [
+        "PostgreSQL",
+        "Spark",
+        "Airflow"
+      ]
+    },
+    {
+      "name": "Cloud",
+      "level": "advanced",
+      "keywords": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "level": "intermediate",
+      "keywords": [
+        "React",
+        "TypeScript"
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "name": "AWS Certified Solutions Architect - Associate",
+      "date": "2021-11",
+      "issuer": "Amazon Web Services"
+    }
+  ],
+  "projects": [
+    {
+      "name": "nightwatch-eval",
+      "description": "Open-source evaluation harness for RAG pipelines.",
+      "highlights": [
+        "1.2k GitHub stars",
+        "Used by three startups in production"
+      ]
+    }
+  ]
+}

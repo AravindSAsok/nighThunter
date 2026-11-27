@@ -1,0 +1,44 @@
+# ---- secrets & personal data ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+var/
+!var/.gitkeep
+resume*.pdf
+resume*.docx
+*personal*
+
+# ---- python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+.venv-ci/
+
+# ---- node / web ----
+node_modules/
+web/dist/
+web/.vite/
+web/coverage/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+
+# ---- os / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log

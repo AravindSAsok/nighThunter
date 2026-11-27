@@ -1,0 +1,2268 @@
+version: 1
+skills:
+- name: Machine Learning
+  category: ai_ml
+  aliases:
+  - ml
+  - machine-learning
+  implies:
+  - Python
+  - Statistics
+- name: Deep Learning
+  category: ai_ml
+  aliases:
+  - dl
+  - deep-learning
+  implies:
+  - PyTorch
+  - Neural Networks
+- name: PyTorch
+  category: ai_ml
+  aliases:
+  - torch
+  implies:
+  - Python
+- name: TensorFlow
+  category: ai_ml
+  aliases:
+  - tf
+  implies:
+  - Python
+- name: scikit-learn
+  category: ai_ml
+  aliases:
+  - sklearn
+  implies:
+  - Python
+- name: NLP
+  category: ai_ml
+  aliases:
+  - natural language processing
+  implies:
+  - Machine Learning
+- name: Computer Vision
+  category: ai_ml
+  aliases:
+  - cv
+  - opencv
+  implies:
+  - Deep Learning
+- name: LLM
+  category: ai_ml
+  aliases:
+  - large language model
+  - llms
+  implies:
+  - NLP
+  - Prompt Engineering
+- name: Prompt Engineering
+  category: ai_ml
+  aliases:
+  - prompting
+  implies:
+  - LLM
+- name: RAG
+  category: ai_ml
+  aliases:
+  - retrieval augmented generation
+  implies:
+  - LLM
+  - Vector Databases
+- name: Fine-tuning
+  category: ai_ml
+  aliases:
+  - finetuning
+  - lora
+  implies:
+  - LLM
+- name: LangChain
+  category: ai_ml
+  aliases:
+  - langchain
+  implies:
+  - LLM
+  - Python
+- name: LangGraph
+  category: ai_ml
+  aliases:
+  - langgraph
+  implies:
+  - LangChain
+- name: LlamaIndex
+  category: ai_ml
+  aliases: []
+  implies:
+  - RAG
+- name: Transformers
+  category: ai_ml
+  aliases:
+  - huggingface transformers
+  implies:
+  - Deep Learning
+- name: Hugging Face
+  category: ai_ml
+  aliases:
+  - huggingface
+  implies:
+  - NLP
+- name: Vector Databases
+  category: ai_ml
+  aliases:
+  - vector db
+  - pinecone
+  - weaviate
+  - qdrant
+  - milvus
+  implies:
+  - Embeddings
+- name: Embeddings
+  category: ai_ml
+  aliases:
+  - sentence transformers
+  implies:
+  - Machine Learning
+- name: MLOps
+  category: ai_ml
+  aliases:
+  - ml ops
+  implies:
+  - Docker
+  - CI/CD
+- name: MLflow
+  category: ai_ml
+  aliases: []
+  implies:
+  - MLOps
+- name: Weights & Biases
+  category: ai_ml
+  aliases:
+  - wandb
+  implies:
+  - MLOps
+- name: Feature Engineering
+  category: ai_ml
+  aliases:
+  - feature store
+  implies:
+  - Machine Learning
+- name: Model Evaluation
+  category: ai_ml
+  aliases:
+  - evals
+  - eval harness
+  implies:
+  - Machine Learning
+- name: Recommendation Systems
+  category: ai_ml
+  aliases:
+  - recsys
+  - recommenders
+  implies:
+  - Machine Learning
+- name: Ranking
+  category: ai_ml
+  aliases:
+  - learning to rank
+  - ltr
+  implies:
+  - Recommendation Systems
+- name: Speech Recognition
+  category: ai_ml
+  aliases:
+  - asr
+  - whisper
+  implies:
+  - Deep Learning
+- name: Generative AI
+  category: ai_ml
+  aliases:
+  - genai
+  - gen ai
+  implies:
+  - LLM
+- name: Agentic AI
+  category: ai_ml
+  aliases:
+  - ai agents
+  - agents
+  implies:
+  - LLM
+  - Tool Use
+- name: Tool Use
+  category: ai_ml
+  aliases:
+  - function calling
+  - tool calling
+  implies:
+  - LLM
+- name: Reinforcement Learning
+  category: ai_ml
+  aliases:
+  - rl
+  implies:
+  - Machine Learning
+- name: Time Series
+  category: ai_ml
+  aliases:
+  - forecasting
+  implies:
+  - Statistics
+- name: Anomaly Detection
+  category: ai_ml
+  aliases:
+  - outlier detection
+  implies:
+  - Machine Learning
+- name: A/B Testing
+  category: ai_ml
+  aliases:
+  - ab testing
+  - experimentation
+  implies:
+  - Statistics
+- name: Statistics
+  category: ai_ml
+  aliases:
+  - stats
+  implies:
+  - Mathematics
+- name: Bayesian Inference
+  category: ai_ml
+  aliases:
+  - bayesian
+  implies:
+  - Statistics
+- name: ONNX
+  category: ai_ml
+  aliases:
+  - onnxruntime
+  implies:
+  - Deep Learning
+- name: Model Quantization
+  category: ai_ml
+  aliases:
+  - quantization
+  - gguf
+  implies:
+  - Deep Learning
+- name: CUDA
+  category: ai_ml
+  aliases: []
+  implies:
+  - GPU Programming
+- name: GPU Programming
+  category: ai_ml
+  aliases:
+  - gpu
+  implies:
+  - CUDA
+- name: Data Labeling
+  category: ai_ml
+  aliases:
+  - annotation pipeline
+  implies:
+  - Data Engineering
+- name: AI Safety
+  category: ai_ml
+  aliases:
+  - alignment
+  implies:
+  - LLM
+- name: Guardrails
+  category: ai_ml
+  aliases:
+  - content filtering
+  implies:
+  - AI Safety
+- name: Vector Search
+  category: ai_ml
+  aliases:
+  - semantic search
+  - ann
+  implies:
+  - Embeddings
+- name: Speech Synthesis
+  category: ai_ml
+  aliases:
+  - tts
+  implies:
+  - Deep Learning
+- name: Diffusion Models
+  category: ai_ml
+  aliases:
+  - stable diffusion
+  implies:
+  - Deep Learning
+- name: OCR
+  category: ai_ml
+  aliases:
+  - text extraction
+  implies:
+  - Computer Vision
+- name: Knowledge Graphs
+  category: ai_ml
+  aliases:
+  - graph rag
+  - neo4j
+  implies:
+  - Data Engineering
+- name: Neural Networks
+  category: ai_ml
+  aliases:
+  - nn
+  implies:
+  - Deep Learning
+- name: Prompt Caching
+  category: ai_ml
+  aliases: []
+  implies:
+  - LLM
+- name: Structured Output
+  category: ai_ml
+  aliases:
+  - json mode
+  implies:
+  - LLM
+- name: Evaluation Harness
+  category: ai_ml
+  aliases:
+  - llm evals
+  implies:
+  - Model Evaluation
+- name: Retrieval Systems
+  category: ai_ml
+  aliases:
+  - retrieval
+  implies:
+  - RAG
+- name: Speech-to-Text
+  category: ai_ml
+  aliases:
+  - stt
+  implies:
+  - Speech Recognition
+- name: Model Serving
+  category: ai_ml
+  aliases:
+  - inference server
+  - vllm
+  - triton
+  implies:
+  - MLOps
+- name: Inference Optimization
+  category: ai_ml
+  aliases:
+  - latency optimization
+  implies:
+  - Model Serving
+- name: Data Curation
+  category: ai_ml
+  aliases:
+  - dataset curation
+  implies:
+  - Data Labeling
+- name: Synthetic Data
+  category: ai_ml
+  aliases:
+  - data generation
+  implies:
+  - Machine Learning
+- name: Bias Testing
+  category: ai_ml
+  aliases:
+  - fairness
+  implies:
+  - AI Safety
+- name: Human-in-the-Loop
+  category: ai_ml
+  aliases:
+  - hitl
+  implies:
+  - AI Safety
+- name: Prompt Evaluation
+  category: ai_ml
+  aliases:
+  - prompt evals
+  implies:
+  - Model Evaluation
+- name: Semantic Caching
+  category: ai_ml
+  aliases: []
+  implies:
+  - Embeddings
+- name: Text Classification
+  category: ai_ml
+  aliases:
+  - classification
+  implies:
+  - NLP
+- name: Named Entity Recognition
+  category: ai_ml
+  aliases:
+  - ner
+  implies:
+  - NLP
+- name: Information Extraction
+  category: ai_ml
+  aliases:
+  - ie
+  implies:
+  - NLP
+- name: Question Answering
+  category: ai_ml
+  aliases:
+  - qa systems
+  implies:
+  - NLP
+- name: Chatbots
+  category: ai_ml
+  aliases:
+  - conversational ai
+  implies:
+  - NLP
+- name: Multimodal Models
+  category: ai_ml
+  aliases:
+  - vision language
+  implies:
+  - Deep Learning
+- name: Model Distillation
+  category: ai_ml
+  aliases:
+  - distillation
+  implies:
+  - Deep Learning
+- name: Hyperparameter Tuning
+  category: ai_ml
+  aliases:
+  - hpo
+  implies:
+  - Machine Learning
+- name: Experiment Tracking
+  category: ai_ml
+  aliases: []
+  implies:
+  - MLflow
+- name: Data Versioning
+  category: ai_ml
+  aliases:
+  - dvc
+  implies:
+  - MLOps
+- name: Causal Inference
+  category: ai_ml
+  aliases:
+  - causal
+  implies:
+  - Statistics
+- name: Optimization
+  category: ai_ml
+  aliases:
+  - linear programming
+  implies:
+  - Mathematics
+- name: Mathematics
+  category: ai_ml
+  aliases:
+  - maths
+  implies:
+  - Statistics
+- name: Graph Neural Networks
+  category: ai_ml
+  aliases:
+  - gnn
+  implies:
+  - Deep Learning
+- name: Speech Diarization
+  category: ai_ml
+  aliases:
+  - diarization
+  implies:
+  - Speech Recognition
+- name: Document AI
+  category: ai_ml
+  aliases:
+  - documents ai
+  implies:
+  - OCR
+- name: Recommendation Ranking
+  category: ai_ml
+  aliases:
+  - candidate ranking
+  implies:
+  - Ranking
+- name: Personalization
+  category: ai_ml
+  aliases:
+  - personalisation
+  implies:
+  - Recommendation Systems
+- name: Fraud Detection
+  category: ai_ml
+  aliases:
+  - risk models
+  implies:
+  - Anomaly Detection
+- name: Forecasting Pipelines
+  category: ai_ml
+  aliases:
+  - demand forecasting
+  implies:
+  - Time Series
+- name: LLM Observability
+  category: ai_ml
+  aliases:
+  - llm tracing
+  implies:
+  - Observability
+- name: Token Budgeting
+  category: ai_ml
+  aliases: []
+  implies:
+  - LLM
+- name: Context Engineering
+  category: ai_ml
+  aliases:
+  - context window
+  implies:
+  - LLM
+- name: Agent Orchestration
+  category: ai_ml
+  aliases:
+  - multi-agent
+  implies:
+  - Agentic AI
+- name: Retrieval Evaluation
+  category: ai_ml
+  aliases:
+  - recall at k
+  implies:
+  - RAG
+- name: Python
+  category: backend
+  aliases:
+  - py
+  implies:
+  - Programming
+- name: FastAPI
+  category: backend
+  aliases:
+  - fast api
+  implies:
+  - Python
+  - REST
+- name: Django
+  category: backend
+  aliases: []
+  implies:
+  - Python
+- name: Flask
+  category: backend
+  aliases: []
+  implies:
+  - Python
+- name: Node.js
+  category: backend
+  aliases:
+  - nodejs
+  - node
+  implies:
+  - JavaScript
+- name: TypeScript
+  category: backend
+  aliases:
+  - ts
+  implies:
+  - JavaScript
+- name: JavaScript
+  category: backend
+  aliases:
+  - js
+  implies:
+  - Programming
+- name: Go
+  category: backend
+  aliases:
+  - golang
+  implies:
+  - Programming
+- name: Rust
+  category: backend
+  aliases: []
+  implies:
+  - Programming
+- name: Java
+  category: backend
+  aliases: []
+  implies:
+  - Programming
+- name: C#
+  category: backend
+  aliases:
+  - csharp
+  - dotnet
+  - .net
+  implies:
+  - Programming
+- name: C++
+  category: backend
+  aliases:
+  - cpp
+  implies:
+  - Programming
+- name: Ruby
+  category: backend
+  aliases:
+  - rails
+  implies:
+  - Programming
+- name: PHP
+  category: backend
+  aliases:
+  - laravel
+  implies:
+  - Programming
+- name: Scala
+  category: backend
+  aliases: []
+  implies:
+  - Programming
+- name: Kotlin
+  category: backend
+  aliases: []
+  implies:
+  - Programming
+- name: REST
+  category: backend
+  aliases:
+  - rest api
+  - restful
+  implies:
+  - API Design
+- name: GraphQL
+  category: backend
+  aliases:
+  - gql
+  implies:
+  - API Design
+- name: gRPC
+  category: backend
+  aliases:
+  - grpc
+  implies:
+  - API Design
+- name: WebSockets
+  category: backend
+  aliases:
+  - websocket
+  - sse
+  implies:
+  - API Design
+- name: API Design
+  category: backend
+  aliases:
+  - api
+  implies:
+  - REST
+- name: Microservices
+  category: backend
+  aliases:
+  - micro services
+  implies:
+  - Distributed Systems
+- name: Distributed Systems
+  category: backend
+  aliases:
+  - distributed
+  implies:
+  - System Design
+- name: System Design
+  category: backend
+  aliases:
+  - architecture
+  implies:
+  - Distributed Systems
+- name: PostgreSQL
+  category: backend
+  aliases:
+  - postgres
+  implies:
+  - SQL
+- name: MySQL
+  category: backend
+  aliases:
+  - mariadb
+  implies:
+  - SQL
+- name: SQLite
+  category: backend
+  aliases:
+  - sqlite3
+  implies:
+  - SQL
+- name: MongoDB
+  category: backend
+  aliases:
+  - mongo
+  implies:
+  - NoSQL
+- name: Redis
+  category: backend
+  aliases:
+  - valkey
+  implies:
+  - Caching
+- name: SQL
+  category: backend
+  aliases:
+  - queries
+  implies:
+  - Databases
+- name: NoSQL
+  category: backend
+  aliases:
+  - document db
+  implies:
+  - Databases
+- name: Databases
+  category: backend
+  aliases:
+  - db
+  implies:
+  - SQL
+- name: SQLAlchemy
+  category: backend
+  aliases:
+  - sqlalchemy orm
+  implies:
+  - Python
+  - SQL
+- name: Prisma
+  category: backend
+  aliases: []
+  implies:
+  - Node.js
+  - SQL
+- name: Celery
+  category: backend
+  aliases: []
+  implies:
+  - Python
+  - Queues
+- name: Queues
+  category: backend
+  aliases:
+  - message queue
+  - rabbitmq
+  - sqs
+  - kafka
+  implies:
+  - Distributed Systems
+- name: Kafka
+  category: backend
+  aliases:
+  - event streaming
+  implies:
+  - Queues
+- name: Caching
+  category: backend
+  aliases:
+  - cache
+  implies:
+  - Redis
+- name: Authentication
+  category: backend
+  aliases:
+  - auth
+  - oauth
+  - jwt
+  - oidc
+  implies:
+  - Security
+- name: Multi-tenancy
+  category: backend
+  aliases:
+  - multi tenant
+  implies:
+  - System Design
+- name: Payments
+  category: backend
+  aliases:
+  - stripe
+  - billing
+  implies:
+  - API Design
+- name: Elasticsearch
+  category: backend
+  aliases:
+  - opensearch
+  implies:
+  - Search
+- name: Search
+  category: backend
+  aliases:
+  - full text search
+  implies:
+  - Elasticsearch
+- name: Webhooks
+  category: backend
+  aliases:
+  - callbacks
+  implies:
+  - API Design
+- name: Serverless
+  category: backend
+  aliases:
+  - lambda
+  - edge functions
+  implies:
+  - Cloud
+- name: Event-Driven Architecture
+  category: backend
+  aliases:
+  - event driven
+  - event sourcing
+  implies:
+  - Queues
+- name: Concurrency
+  category: backend
+  aliases:
+  - async
+  - threading
+  - asyncio
+  implies:
+  - Programming
+- name: Performance Optimization
+  category: backend
+  aliases:
+  - profiling
+  - latency
+  implies:
+  - System Design
+- name: Testing
+  category: backend
+  aliases:
+  - unit tests
+  - pytest
+  - tdd
+  implies:
+  - Software Engineering
+- name: Clean Architecture
+  category: backend
+  aliases:
+  - hexagonal
+  - ddd
+  implies:
+  - System Design
+- name: Ruby on Rails
+  category: backend
+  aliases:
+  - rails
+  implies:
+  - Ruby
+- name: Elixir
+  category: backend
+  aliases:
+  - phoenix
+  implies:
+  - Programming
+- name: Haskell
+  category: backend
+  aliases: []
+  implies:
+  - Programming
+- name: Perl
+  category: backend
+  aliases: []
+  implies:
+  - Programming
+- name: Bun
+  category: backend
+  aliases: []
+  implies:
+  - JavaScript
+- name: Deno
+  category: backend
+  aliases: []
+  implies:
+  - JavaScript
+- name: Express
+  category: backend
+  aliases:
+  - expressjs
+  implies:
+  - Node.js
+- name: NestJS
+  category: backend
+  aliases:
+  - nest
+  implies:
+  - Node.js
+- name: Spring Boot
+  category: backend
+  aliases:
+  - spring
+  implies:
+  - Java
+- name: ASP.NET
+  category: backend
+  aliases:
+  - aspnet
+  implies:
+  - C#
+- name: gRPC-Web
+  category: backend
+  aliases: []
+  implies:
+  - gRPC
+- name: OpenAPI
+  category: backend
+  aliases:
+  - swagger
+  implies:
+  - API Design
+- name: Idempotency
+  category: backend
+  aliases:
+  - exactly once
+  implies:
+  - Distributed Systems
+- name: Distributed Tracing
+  category: backend
+  aliases:
+  - otel
+  - opentelemetry
+  implies:
+  - Observability
+- name: Feature Flags
+  category: backend
+  aliases:
+  - launchdarkly
+  implies:
+  - Experimentation Platform
+- name: Background Jobs
+  category: backend
+  aliases:
+  - task queue
+  implies:
+  - Queues
+- name: Cron Scheduling
+  category: backend
+  aliases:
+  - scheduler
+  implies:
+  - Background Jobs
+- name: Rate Limiting
+  category: backend
+  aliases:
+  - throttling
+  implies:
+  - API Design
+- name: Data Migration
+  category: backend
+  aliases:
+  - migrations
+  implies:
+  - Databases
+- name: Query Optimization
+  category: backend
+  aliases:
+  - indexing
+  implies:
+  - SQL
+- name: Sharding
+  category: backend
+  aliases:
+  - partitioning
+  implies:
+  - Databases
+- name: Replication
+  category: backend
+  aliases:
+  - read replicas
+  implies:
+  - Databases
+- name: Transactional Integrity
+  category: backend
+  aliases:
+  - acid
+  implies:
+  - Databases
+- name: File Storage
+  category: backend
+  aliases:
+  - blob storage
+  implies:
+  - S3
+- name: PDF Generation
+  category: backend
+  aliases:
+  - pdf export
+  implies:
+  - Documents
+- name: Email Delivery
+  category: backend
+  aliases:
+  - smtp
+  implies:
+  - Notifications
+- name: Localization Backend
+  category: backend
+  aliases:
+  - l10n
+  implies:
+  - Internationalization
+- name: Versioning Strategy
+  category: backend
+  aliases:
+  - api versioning
+  implies:
+  - API Design
+- name: Monorepo Tooling
+  category: backend
+  aliases:
+  - nx
+  - turborepo
+  implies:
+  - Frontend Tooling
+- name: Package Management
+  category: backend
+  aliases:
+  - npm
+  - pnpm
+  - uv
+  implies:
+  - Software Engineering
+- name: Static Analysis
+  category: backend
+  aliases:
+  - linters
+  implies:
+  - Software Engineering
+- name: Type Safety
+  category: backend
+  aliases:
+  - pydantic
+  - mypy
+  implies:
+  - Python
+- name: React
+  category: frontend
+  aliases:
+  - reactjs
+  - react.js
+  implies:
+  - JavaScript
+- name: Next.js
+  category: frontend
+  aliases:
+  - nextjs
+  - next
+  implies:
+  - React
+- name: Vue
+  category: frontend
+  aliases:
+  - vuejs
+  - vue.js
+  implies:
+  - JavaScript
+- name: Svelte
+  category: frontend
+  aliases:
+  - sveltekit
+  implies:
+  - JavaScript
+- name: Angular
+  category: frontend
+  aliases: []
+  implies:
+  - TypeScript
+- name: HTML
+  category: frontend
+  aliases:
+  - html5
+  implies:
+  - Web
+- name: CSS
+  category: frontend
+  aliases:
+  - css3
+  - styles
+  implies:
+  - Web
+- name: Tailwind CSS
+  category: frontend
+  aliases:
+  - tailwind
+  implies:
+  - CSS
+- name: Accessibility
+  category: frontend
+  aliases:
+  - a11y
+  - wcag
+  implies:
+  - HTML
+- name: Responsive Design
+  category: frontend
+  aliases:
+  - mobile first
+  implies:
+  - CSS
+- name: State Management
+  category: frontend
+  aliases:
+  - redux
+  - zustand
+  - mobx
+  implies:
+  - React
+- name: React Query
+  category: frontend
+  aliases:
+  - tanstack query
+  implies:
+  - React
+- name: Vite
+  category: frontend
+  aliases: []
+  implies:
+  - Frontend Tooling
+- name: Webpack
+  category: frontend
+  aliases: []
+  implies:
+  - Frontend Tooling
+- name: Frontend Tooling
+  category: frontend
+  aliases:
+  - bundler
+  implies:
+  - JavaScript
+- name: Testing Library
+  category: frontend
+  aliases:
+  - react testing library
+  implies:
+  - Testing
+- name: Playwright
+  category: frontend
+  aliases: []
+  implies:
+  - Browser Testing
+- name: Cypress
+  category: frontend
+  aliases: []
+  implies:
+  - Browser Testing
+- name: Browser Testing
+  category: frontend
+  aliases:
+  - e2e
+  implies:
+  - Playwright
+- name: Design Systems
+  category: frontend
+  aliases:
+  - component library
+  - shadcn
+  implies:
+  - CSS
+- name: Figma
+  category: frontend
+  aliases: []
+  implies:
+  - Design
+- name: Animations
+  category: frontend
+  aliases:
+  - framer motion
+  - css animations
+  implies:
+  - CSS
+- name: PWA
+  category: frontend
+  aliases:
+  - progressive web app
+  implies:
+  - Web
+- name: Web Performance
+  category: frontend
+  aliases:
+  - core web vitals
+  - lighthouse
+  implies:
+  - Web
+- name: Storybook
+  category: frontend
+  aliases: []
+  implies:
+  - Design Systems
+- name: WebGL
+  category: frontend
+  aliases:
+  - three.js
+  implies:
+  - Web
+- name: Internationalization
+  category: frontend
+  aliases:
+  - i18n
+  - localization
+  implies:
+  - Web
+- name: Astro
+  category: frontend
+  aliases: []
+  implies:
+  - JavaScript
+- name: Remix
+  category: frontend
+  aliases: []
+  implies:
+  - React
+- name: SolidJS
+  category: frontend
+  aliases:
+  - solid
+  implies:
+  - JavaScript
+- name: HTMX
+  category: frontend
+  aliases: []
+  implies:
+  - HTML
+- name: Alpine.js
+  category: frontend
+  aliases: []
+  implies:
+  - JavaScript
+- name: Radix UI
+  category: frontend
+  aliases: []
+  implies:
+  - Design Systems
+- name: Charting
+  category: frontend
+  aliases:
+  - recharts
+  - d3
+  implies:
+  - Data Visualization
+- name: Drag and Drop
+  category: frontend
+  aliases:
+  - dnd
+  implies:
+  - Frontend
+- name: Virtual Lists
+  category: frontend
+  aliases:
+  - windowing
+  implies:
+  - Web Performance
+- name: Error Boundaries
+  category: frontend
+  aliases: []
+  implies:
+  - React
+- name: Form Handling
+  category: frontend
+  aliases:
+  - react hook form
+  - zod
+  implies:
+  - React
+- name: Theming
+  category: frontend
+  aliases:
+  - dark mode
+  implies:
+  - CSS
+- name: Design Tokens
+  category: frontend
+  aliases: []
+  implies:
+  - Design Systems
+- name: Motion Design
+  category: frontend
+  aliases:
+  - microinteractions
+  implies:
+  - Animations
+- name: Command Palette
+  category: frontend
+  aliases:
+  - cmdk
+  implies:
+  - Frontend
+- name: Keyboard Navigation
+  category: frontend
+  aliases:
+  - shortcuts
+  implies:
+  - Accessibility
+- name: Screen Reader Testing
+  category: frontend
+  aliases:
+  - nvda
+  - voiceover
+  implies:
+  - Accessibility
+- name: AWS
+  category: cloud
+  aliases:
+  - amazon web services
+  implies:
+  - Cloud
+- name: GCP
+  category: cloud
+  aliases:
+  - google cloud
+  implies:
+  - Cloud
+- name: Azure
+  category: cloud
+  aliases:
+  - microsoft azure
+  implies:
+  - Cloud
+- name: Cloud
+  category: cloud
+  aliases:
+  - cloud computing
+  implies:
+  - AWS
+- name: Docker
+  category: cloud
+  aliases:
+  - containers
+  implies:
+  - DevOps
+- name: Kubernetes
+  category: cloud
+  aliases:
+  - k8s
+  implies:
+  - Docker
+- name: Terraform
+  category: cloud
+  aliases:
+  - iac
+  implies:
+  - Cloud
+- name: Helm
+  category: cloud
+  aliases: []
+  implies:
+  - Kubernetes
+- name: GitHub Actions
+  category: cloud
+  aliases:
+  - gh actions
+  implies:
+  - CI/CD
+- name: CI/CD
+  category: cloud
+  aliases:
+  - continuous integration
+  - continuous delivery
+  implies:
+  - DevOps
+- name: DevOps
+  category: cloud
+  aliases:
+  - dev ops
+  implies:
+  - CI/CD
+- name: Infrastructure as Code
+  category: cloud
+  aliases:
+  - iac
+  implies:
+  - Terraform
+- name: Cloudflare
+  category: cloud
+  aliases:
+  - workers
+  - pages
+  implies:
+  - Cloud
+- name: Vercel
+  category: cloud
+  aliases: []
+  implies:
+  - Cloud
+- name: Serverless Framework
+  category: cloud
+  aliases:
+  - sls
+  implies:
+  - Serverless
+- name: EC2
+  category: cloud
+  aliases: []
+  implies:
+  - AWS
+- name: S3
+  category: cloud
+  aliases:
+  - object storage
+  implies:
+  - AWS
+- name: Lambda
+  category: cloud
+  aliases:
+  - aws lambda
+  implies:
+  - Serverless
+- name: CloudFront
+  category: cloud
+  aliases:
+  - cdn
+  implies:
+  - AWS
+- name: RDS
+  category: cloud
+  aliases: []
+  implies:
+  - AWS
+  - Databases
+- name: EKS
+  category: cloud
+  aliases: []
+  implies:
+  - Kubernetes
+  - AWS
+- name: Load Balancing
+  category: cloud
+  aliases:
+  - alb
+  - nginx
+  implies:
+  - Networking
+- name: Networking
+  category: cloud
+  aliases:
+  - tcp/ip
+  - dns
+  - http
+  implies:
+  - System Design
+- name: Observability
+  category: cloud
+  aliases:
+  - monitoring
+  - tracing
+  - metrics
+  implies:
+  - Logging
+- name: Prometheus
+  category: cloud
+  aliases: []
+  implies:
+  - Observability
+- name: Grafana
+  category: cloud
+  aliases: []
+  implies:
+  - Observability
+- name: Datadog
+  category: cloud
+  aliases: []
+  implies:
+  - Observability
+- name: Logging
+  category: cloud
+  aliases:
+  - logs
+  implies:
+  - Observability
+- name: Cost Optimization
+  category: cloud
+  aliases:
+  - finops
+  implies:
+  - Cloud
+- name: Linux
+  category: cloud
+  aliases:
+  - unix
+  implies:
+  - Operating Systems
+- name: Operating Systems
+  category: cloud
+  aliases:
+  - os
+  implies:
+  - Linux
+- name: Bash
+  category: cloud
+  aliases:
+  - shell scripting
+  implies:
+  - Linux
+- name: Git
+  category: cloud
+  aliases:
+  - version control
+  implies:
+  - Software Engineering
+- name: DigitalOcean
+  category: cloud
+  aliases:
+  - do
+  implies:
+  - Cloud
+- name: Render
+  category: cloud
+  aliases: []
+  implies:
+  - Cloud
+- name: Fly.io
+  category: cloud
+  aliases:
+  - fly
+  implies:
+  - Cloud
+- name: Railway
+  category: cloud
+  aliases: []
+  implies:
+  - Cloud
+- name: Supabase
+  category: cloud
+  aliases:
+  - postgres platform
+  implies:
+  - PostgreSQL
+- name: Firebase
+  category: cloud
+  aliases: []
+  implies:
+  - GCP
+- name: DynamoDB
+  category: cloud
+  aliases: []
+  implies:
+  - NoSQL
+  - AWS
+- name: Cloud Run
+  category: cloud
+  aliases: []
+  implies:
+  - GCP
+- name: Azure Functions
+  category: cloud
+  aliases: []
+  implies:
+  - Serverless
+- name: VPC
+  category: cloud
+  aliases:
+  - networking
+  implies:
+  - Cloud
+- name: IAM Policies
+  category: cloud
+  aliases:
+  - permissions
+  implies:
+  - Identity
+- name: Backup and Restore
+  category: cloud
+  aliases:
+  - disaster recovery
+  implies:
+  - Databases
+- name: Blue-Green Deployment
+  category: cloud
+  aliases:
+  - canary
+  implies:
+  - CI/CD
+- name: Environment Management
+  category: cloud
+  aliases:
+  - dev staging prod
+  implies:
+  - DevOps
+- name: Secrets Rotation
+  category: cloud
+  aliases: []
+  implies:
+  - Secrets Management
+- name: Container Registry
+  category: cloud
+  aliases:
+  - ghcr
+  - ecr
+  implies:
+  - Docker
+- name: Service Mesh
+  category: cloud
+  aliases:
+  - istio
+  implies:
+  - Kubernetes
+- name: Autoscaling
+  category: cloud
+  aliases:
+  - hpa
+  implies:
+  - Kubernetes
+- name: Edge Computing
+  category: cloud
+  aliases:
+  - edge runtime
+  implies:
+  - Serverless
+- name: Observability SLOs
+  category: cloud
+  aliases:
+  - slo
+  - sla
+  implies:
+  - Observability
+- name: Data Engineering
+  category: data
+  aliases:
+  - data pipelines
+  implies:
+  - SQL
+- name: Airflow
+  category: data
+  aliases:
+  - dags
+  implies:
+  - Data Engineering
+- name: dbt
+  category: data
+  aliases:
+  - data build tool
+  implies:
+  - Data Engineering
+- name: Spark
+  category: data
+  aliases:
+  - pyspark
+  implies:
+  - Big Data
+- name: Big Data
+  category: data
+  aliases:
+  - hadoop
+  implies:
+  - Spark
+- name: Snowflake
+  category: data
+  aliases: []
+  implies:
+  - Data Warehouse
+- name: BigQuery
+  category: data
+  aliases: []
+  implies:
+  - Data Warehouse
+- name: Redshift
+  category: data
+  aliases: []
+  implies:
+  - Data Warehouse
+- name: Data Warehouse
+  category: data
+  aliases:
+  - dwh
+  implies:
+  - SQL
+- name: ETL
+  category: data
+  aliases:
+  - elt
+  - extract transform load
+  implies:
+  - Data Engineering
+- name: Pandas
+  category: data
+  aliases: []
+  implies:
+  - Python
+  - Data Analysis
+- name: NumPy
+  category: data
+  aliases:
+  - numpy
+  implies:
+  - Python
+- name: Data Analysis
+  category: data
+  aliases:
+  - analytics
+  implies:
+  - SQL
+- name: Data Visualization
+  category: data
+  aliases:
+  - dashboards
+  - charts
+  implies:
+  - Data Analysis
+- name: Tableau
+  category: data
+  aliases: []
+  implies:
+  - Data Visualization
+- name: Power BI
+  category: data
+  aliases:
+  - powerbi
+  implies:
+  - Data Visualization
+- name: Looker
+  category: data
+  aliases: []
+  implies:
+  - Data Visualization
+- name: Data Modeling
+  category: data
+  aliases:
+  - dimensional modeling
+  implies:
+  - Data Warehouse
+- name: Data Quality
+  category: data
+  aliases:
+  - data validation
+  implies:
+  - Data Engineering
+- name: Streaming
+  category: data
+  aliases:
+  - kinesis
+  - flink
+  - stream processing
+  implies:
+  - Kafka
+- name: Excel
+  category: data
+  aliases:
+  - spreadsheets
+  implies:
+  - Data Analysis
+- name: Statistics for Business
+  category: data
+  aliases:
+  - business analytics
+  implies:
+  - Statistics
+- name: Experimentation Platform
+  category: data
+  aliases:
+  - feature flags
+  implies:
+  - A/B Testing
+- name: Polars
+  category: data
+  aliases: []
+  implies:
+  - Python
+  - Data Analysis
+- name: DuckDB
+  category: data
+  aliases: []
+  implies:
+  - SQL
+- name: Parquet
+  category: data
+  aliases:
+  - columnar
+  implies:
+  - Data Engineering
+- name: Avro
+  category: data
+  aliases: []
+  implies:
+  - Data Engineering
+- name: Data Catalog
+  category: data
+  aliases:
+  - lineage
+  implies:
+  - Data Engineering
+- name: Data Contracts
+  category: data
+  aliases: []
+  implies:
+  - Data Quality
+- name: Reverse ETL
+  category: data
+  aliases:
+  - operational analytics
+  implies:
+  - ETL
+- name: Semantic Layer
+  category: data
+  aliases:
+  - metrics layer
+  implies:
+  - Data Modeling
+- name: Cohort Analysis
+  category: data
+  aliases: []
+  implies:
+  - Data Analysis
+- name: Funnel Analysis
+  category: data
+  aliases: []
+  implies:
+  - Data Analysis
+- name: Pricing Analytics
+  category: data
+  aliases:
+  - revenue analytics
+  implies:
+  - Data Analysis
+- name: SQL Window Functions
+  category: data
+  aliases:
+  - window functions
+  implies:
+  - SQL
+- name: Data Governance
+  category: data
+  aliases:
+  - pii handling
+  implies:
+  - Data Quality
+- name: Notebooks
+  category: data
+  aliases:
+  - jupyter
+  implies:
+  - Python
+- name: Reporting Automation
+  category: data
+  aliases: []
+  implies:
+  - Data Visualization
+- name: React Native
+  category: mobile
+  aliases:
+  - rn
+  implies:
+  - React
+- name: Flutter
+  category: mobile
+  aliases:
+  - dart
+  implies:
+  - Mobile
+- name: Swift
+  category: mobile
+  aliases:
+  - ios
+  implies:
+  - Mobile
+- name: Kotlin Android
+  category: mobile
+  aliases:
+  - android
+  implies:
+  - Kotlin
+- name: Mobile
+  category: mobile
+  aliases:
+  - mobile development
+  implies:
+  - Swift
+- name: Expo
+  category: mobile
+  aliases: []
+  implies:
+  - React Native
+- name: App Store Deployment
+  category: mobile
+  aliases:
+  - play store
+  - testflight
+  implies:
+  - Mobile
+- name: Push Notifications
+  category: mobile
+  aliases:
+  - fcm
+  - apns
+  implies:
+  - Mobile
+- name: Ionic
+  category: mobile
+  aliases: []
+  implies:
+  - Mobile
+- name: Capacitor
+  category: mobile
+  aliases: []
+  implies:
+  - Mobile
+- name: Detox
+  category: mobile
+  aliases: []
+  implies:
+  - Mobile
+  - Browser Testing
+- name: Mobile Performance
+  category: mobile
+  aliases:
+  - startup time
+  implies:
+  - Mobile
+- name: Offline Sync
+  category: mobile
+  aliases:
+  - local storage
+  implies:
+  - Mobile
+- name: Deep Linking
+  category: mobile
+  aliases:
+  - universal links
+  implies:
+  - Mobile
+- name: In-App Purchases
+  category: mobile
+  aliases:
+  - iap
+  implies:
+  - Mobile
+- name: Security
+  category: security
+  aliases:
+  - infosec
+  - cybersecurity
+  implies:
+  - Networking
+- name: Application Security
+  category: security
+  aliases:
+  - appsec
+  implies:
+  - Security
+- name: Penetration Testing
+  category: security
+  aliases:
+  - pentest
+  implies:
+  - Security
+- name: OWASP
+  category: security
+  aliases:
+  - owasp top 10
+  implies:
+  - Application Security
+- name: Cryptography
+  category: security
+  aliases:
+  - crypto
+  implies:
+  - Security
+- name: Identity
+  category: security
+  aliases:
+  - iam
+  - sso
+  implies:
+  - Authentication
+- name: Threat Modeling
+  category: security
+  aliases:
+  - stride
+  implies:
+  - Security
+- name: Incident Response
+  category: security
+  aliases:
+  - ir
+  implies:
+  - Security
+- name: SIEM
+  category: security
+  aliases:
+  - splunk
+  implies:
+  - Security
+- name: Compliance
+  category: security
+  aliases:
+  - soc2
+  - gdpr
+  - iso27001
+  implies:
+  - Security
+- name: Secrets Management
+  category: security
+  aliases:
+  - vault
+  implies:
+  - Security
+- name: SAST
+  category: security
+  aliases:
+  - static analysis
+  implies:
+  - Application Security
+- name: Container Security
+  category: security
+  aliases:
+  - trivy
+  implies:
+  - Docker
+  - Security
+- name: Zero Trust
+  category: security
+  aliases: []
+  implies:
+  - Security
+- name: Bug Bounty
+  category: security
+  aliases:
+  - responsible disclosure
+  implies:
+  - Security
+- name: Supply Chain Security
+  category: security
+  aliases:
+  - sbom
+  implies:
+  - Security
+- name: Cloud Security
+  category: security
+  aliases:
+  - cspm
+  implies:
+  - Cloud
+  - Security
+- name: Endpoint Security
+  category: security
+  aliases:
+  - edr
+  implies:
+  - Security
+- name: Network Security
+  category: security
+  aliases:
+  - firewalls
+  implies:
+  - Networking
+- name: Secure Code Review
+  category: security
+  aliases:
+  - code review security
+  implies:
+  - Application Security
+- name: Data Privacy
+  category: security
+  aliases:
+  - privacy engineering
+  implies:
+  - Compliance
+- name: Audit Logging
+  category: security
+  aliases:
+  - audit trail
+  implies:
+  - Security
+- name: Product Management
+  category: product
+  aliases:
+  - pm
+  implies:
+  - Roadmapping
+- name: Roadmapping
+  category: product
+  aliases:
+  - roadmap
+  implies:
+  - Product Management
+- name: User Research
+  category: product
+  aliases:
+  - ux research
+  implies:
+  - Product Management
+- name: Analytics
+  category: product
+  aliases:
+  - product analytics
+  - mixpanel
+  - amplitude
+  implies:
+  - Data Analysis
+- name: SQL Analytics
+  category: product
+  aliases:
+  - product sql
+  implies:
+  - SQL
+- name: Agile
+  category: product
+  aliases:
+  - scrum
+  - kanban
+  implies:
+  - Delivery
+- name: Delivery
+  category: product
+  aliases:
+  - project management
+  implies:
+  - Agile
+- name: Stakeholder Management
+  category: product
+  aliases:
+  - stakeholders
+  implies:
+  - Communication
+- name: Technical Writing
+  category: product
+  aliases:
+  - documentation
+  implies:
+  - Communication
+- name: Communication
+  category: product
+  aliases:
+  - presentation
+  implies:
+  - Soft Skills
+- name: Leadership
+  category: product
+  aliases:
+  - team lead
+  - mentoring
+  implies:
+  - Soft Skills
+- name: Soft Skills
+  category: product
+  aliases:
+  - collaboration
+  implies:
+  - Communication
+- name: Mentoring
+  category: product
+  aliases:
+  - coaching
+  implies:
+  - Leadership
+- name: Hiring
+  category: product
+  aliases:
+  - interviewing
+  implies:
+  - Leadership
+- name: Go-to-Market
+  category: product
+  aliases:
+  - gtm
+  implies:
+  - Product Management
+- name: Pricing Strategy
+  category: product
+  aliases:
+  - monetization
+  implies:
+  - Product Management
+- name: Customer Discovery
+  category: product
+  aliases:
+  - interviews
+  implies:
+  - User Research
+- name: Competitive Analysis
+  category: product
+  aliases:
+  - market research
+  implies:
+  - Product Management
+- name: OKRs
+  category: product
+  aliases:
+  - goal setting
+  implies:
+  - Leadership
+- name: Design Thinking
+  category: product
+  aliases:
+  - ideation
+  implies:
+  - User Research
+- name: Prototyping
+  category: product
+  aliases:
+  - wireframes
+  implies:
+  - Figma
+- name: Sales Engineering
+  category: product
+  aliases:
+  - solutions engineering
+  implies:
+  - Communication
+- name: Customer Success
+  category: product
+  aliases:
+  - account management
+  implies:
+  - Communication
+- name: Technical Support
+  category: product
+  aliases:
+  - support engineering
+  implies:
+  - Communication
+- name: On-call Rotation
+  category: product
+  aliases:
+  - incident oncall
+  implies:
+  - Observability
+- name: Documentation Writing
+  category: product
+  aliases:
+  - runbooks
+  implies:
+  - Technical Writing
+- name: Public Speaking
+  category: product
+  aliases:
+  - conference talks
+  implies:
+  - Communication
+- name: Negotiation
+  category: product
+  aliases: []
+  implies:
+  - Communication
+- name: Time Management
+  category: product
+  aliases: []
+  implies:
+  - Soft Skills
+- name: Remote Collaboration
+  category: product
+  aliases:
+  - async work
+  implies:
+  - Soft Skills
+- name: Cross-functional Collaboration
+  category: product
+  aliases:
+  - cross functional
+  implies:
+  - Communication
+- name: Hiring and Interviewing
+  category: product
+  aliases:
+  - technical interviews
+  implies:
+  - Hiring

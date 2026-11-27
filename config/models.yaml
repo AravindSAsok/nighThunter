@@ -1,0 +1,41 @@
+# Task-based LLM routing. Each task lists ordered (provider, model) candidates;
+# the router fails over down the list. No model is ever hard-coded in Python.
+tasks:
+  fast:
+    - [google, gemini-2.0-flash]
+    - [groq, llama-3.1-8b-instant]
+    - [openrouter, meta-llama/llama-3.1-8b-instruct:free]
+    - [cerebras, llama3.1-8b]
+    - [ollama, llama3.2]
+    - [mock, mock-fast]
+  smart:
+    - [google, gemini-2.0-flash]
+    - [groq, llama-3.3-70b-versatile]
+    - [openrouter, deepseek/deepseek-chat:free]
+    - [mistral, mistral-small-latest]
+    - [ollama, llama3.2]
+    - [mock, mock-smart]
+  long:
+    - [google, gemini-1.5-pro]
+    - [openrouter, meta-llama/llama-3.1-70b-instruct:free]
+    - [ollama, llama3.2]
+    - [mock, mock-long]
+  embed:
+    - [local, bge-small-en-v1.5]
+    - [mock, mock-embed]
+
+# Free-tier rate limits used by the local rate limiter (documented default; edit freely).
+providers:
+  google:     { rpm: 15,  tpm: 1000000, rpd: 1500 }
+  groq:       { rpm: 30,  tpm: 6000,    rpd: 14400 }
+  openrouter: { rpm: 20,  tpm: 200000,  rpd: 50 }
+  cerebras:   { rpm: 30,  tpm: 60000,   rpd: 14400 }
+  mistral:    { rpm: 60,  tpm: 500000,  rpd: 1000000000 }
+  github:     { rpm: 15,  tpm: 8000,    rpd: 150 }
+  cloudflare: { rpm: 30,  tpm: 100000,  rpd: 300 }
+  nvidia:     { rpm: 40,  tpm: 100000,  rpd: 1000 }
+  sambanova:  { rpm: 30,  tpm: 100000,  rpd: 1000 }
+  huggingface: { rpm: 20,  tpm: 50000,   rpd: 1000 }
+  cohere:     { rpm: 20,  tpm: 100000,  rpd: 1000 }
+  ollama:     { rpm: 600, tpm: 1000000, rpd: 1000000000 }
+  mock:       { rpm: 100000, tpm: 100000000, rpd: 100000000 }

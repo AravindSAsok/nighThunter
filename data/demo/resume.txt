@@ -1,0 +1,29 @@
+Aarav Menon
+Senior AI Engineer
+aarav.menon@example.com
+
+SUMMARY
+Senior AI engineer with 7 years building production ML and LLM systems for developer and healthcare products.
+
+EXPERIENCE
+Senior AI Engineer - Fable Software (2022-04 to Present)
+- Cut retrieval latency from 900ms to 180ms by rebuilding the vector index and prompt cache.
+- Shipped a RAG pipeline over 2.1M documents with measured answer accuracy of 92%.
+- Led migration of model serving to Kubernetes, reducing inference cost by 37%.
+Machine Learning Engineer - Vela Health (2019-06 to 2022-03)
+- Designed an evaluation harness with 1,400 labelled cases covering 12 specialties.
+- Reduced note-generation review time by 41% for a pilot of 60 clinicians.
+- Introduced MLflow tracking and reproducible training for five model families.
+Backend Engineer - Northwind Data (2017-07 to 2019-05)
+- Built ingestion pipelines handling 30M events per day with 99.95% uptime.
+- Introduced PostgreSQL partitioning that cut reporting queries from 12s to 700ms.
+- Wrote the first integration test suite, raising coverage from 8% to 74%.
+
+EDUCATION
+B.Tech Computer Science - National Institute of Technology, Calicut (2013-2017)
+
+SKILLS
+Python, LLM, RAG, PyTorch, PostgreSQL, AWS, Kubernetes, Terraform, React, TypeScript
+
+CERTIFICATIONS
+AWS Certified Solutions Architect - Associate (2021)

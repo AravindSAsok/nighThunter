@@ -1,0 +1,164 @@
+{
+  "jobs": [
+    {
+      "source": "demo",
+      "title": "Senior AI Engineer",
+      "company": "Aurora Labs",
+      "location": "Remote - India",
+      "description": "Aurora Labs builds agentic developer tools. You will design LLM pipelines, own retrieval quality and ship Python services. Stack: Python, FastAPI, LLM, RAG, LangGraph, PostgreSQL, Docker, AWS. 5+ years experience. Salary 28-38 LPA. Fully remote within India. Posted 2 days ago.",
+      "url": "https://demo.nighthunter.local/aurora/senior-ai-engineer",
+      "posted_raw": "2 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Applied ML Engineer (GenAI)",
+      "company": "Helios Systems",
+      "location": "Bengaluru, India",
+      "description": "Helios Systems is hiring an Applied ML Engineer to build evaluation harnesses, fine-tune open models and deploy inference at scale. Python, PyTorch, Transformers, vLLM, Kubernetes, MLflow. Hybrid 3 days in office. Salary 22-30 LPA. Posted 5 days ago.",
+      "url": "https://demo.nighthunter.local/helios/applied-ml",
+      "posted_raw": "5 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "LLM Platform Engineer",
+      "company": "Northwind Data",
+      "location": "Remote - Worldwide",
+      "description": "Build the platform that serves LLM features to 2M users: prompt caching, structured output, guardrails, observability. Python, Go, Redis, PostgreSQL, Kubernetes, OpenTelemetry. USD 120k-150k per year. Remote worldwide. Posted 1 day ago.",
+      "url": "https://demo.nighthunter.local/northwind/llm-platform",
+      "posted_raw": "1 day ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Backend Engineer (Python)",
+      "company": "Lumen Analytics",
+      "location": "Kochi, India",
+      "description": "We are a 40-person analytics company in Kochi. Python, FastAPI, SQLAlchemy, PostgreSQL, Celery, Redis. You will own ingestion pipelines and the reporting API. Onsite. Salary 12-18 LPA. Posted 8 days ago.",
+      "url": "https://demo.nighthunter.local/lumen/backend",
+      "posted_raw": "8 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "AI Product Engineer",
+      "company": "Vela Health",
+      "location": "Remote - India",
+      "description": "Vela Health applies LLMs to clinical documentation. TypeScript, React, Python, LLM, RAG, Postgres. You will ship end to end with two designers. Remote India. Salary 20-28 LPA. Posted 3 days ago.",
+      "url": "https://demo.nighthunter.local/vela/ai-product",
+      "posted_raw": "3 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Data Engineer",
+      "company": "Kestrel Retail",
+      "location": "Gurugram, India",
+      "description": "Kestrel Retail needs a Data Engineer for its warehouse: Airflow, dbt, Snowflake, SQL, Python, Spark. Hybrid, 2 days in office. Salary 16-24 LPA. Posted 12 days ago.",
+      "url": "https://demo.nighthunter.local/kestrel/data-engineer",
+      "posted_raw": "12 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Staff Machine Learning Engineer",
+      "company": "Orion Robotics",
+      "location": "San Francisco, United States",
+      "description": "Staff-level ML engineer for robot perception. PyTorch, C++, CUDA, Computer Vision, Deep Learning. Onsite San Francisco. USD 210k-260k per year plus equity. Visa sponsorship available. Posted 4 days ago.",
+      "url": "https://demo.nighthunter.local/orion/staff-ml",
+      "posted_raw": "4 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Senior Frontend Engineer",
+      "company": "Meridian Cloud",
+      "location": "Remote - APAC",
+      "description": "React, TypeScript, Vite, Tailwind CSS, accessibility, design systems, Playwright. Build a polished console for cloud infrastructure. Remote APAC. USD 90k-120k per year. Posted 6 days ago.",
+      "url": "https://demo.nighthunter.local/meridian/frontend",
+      "posted_raw": "6 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Junior Data Analyst",
+      "company": "BrightPath Services",
+      "location": "Mumbai, India",
+      "description": "Entry level data analyst. Excel, SQL, dashboards. Onsite Mumbai. Salary 4-6 LPA. Posted 20 days ago.",
+      "url": "https://demo.nighthunter.local/brightpath/analyst",
+      "posted_raw": "20 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Solutions Architect (AI)",
+      "company": "Cobalt Consulting",
+      "location": "Hybrid - Dubai, United Arab Emirates",
+      "description": "Client-facing architect for GenAI delivery. LLM, RAG, AWS, Terraform, Python, stakeholder management. Hybrid Dubai. AED 30,000 per month. Posted 9 days ago.",
+      "url": "https://demo.nighthunter.local/cobalt/architect",
+      "posted_raw": "9 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Machine Learning Engineer",
+      "company": "Tessellate",
+      "location": "Remote - Europe",
+      "description": "Recommendation systems at scale: Python, PyTorch, Spark, Kafka, Redis, A/B Testing, Ranking. Remote Europe. EUR 70k-95k per year. Posted 7 days ago.",
+      "url": "https://demo.nighthunter.local/tessellate/mle",
+      "posted_raw": "7 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Senior AI Developer",
+      "company": "Pixelforge Studio",
+      "location": "Pune, India",
+      "description": "Games studio building AI NPC tooling. Python, LLM, LangChain, Prompt Engineering, Vector Databases. Hybrid Pune. Salary 18-26 LPA. Posted 2 days ago.",
+      "url": "https://demo.nighthunter.local/pixelforge/senior-ai",
+      "posted_raw": "2 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Work from home data entry - earn 80,000 per month",
+      "company": "Confidential",
+      "location": "Remote",
+      "description": "Urgently hiring! No experience needed. Earn 80000 per month from home doing data entry. Pay a registration fee of 1999 to reserve your seat and contact our HR on whatsapp only. Limited seats available, clicking here to claim now.",
+      "url": "https://demo.nighthunter.local/scam/data-entry",
+      "posted_raw": "1 day ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Talent Pool - Software Engineers (Evergreen)",
+      "company": "Nimbus Talent Partners",
+      "location": "Various locations",
+      "description": "We are a staffing and recruitment agency building a talent pipeline for future opportunities. General application for multiple roles across our client base. Always hiring. No specific team or product yet.",
+      "url": "https://demo.nighthunter.local/nimbus/talent-pool",
+      "posted_raw": "60 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "Engineering Manager, AI Platform",
+      "company": "Aurora Labs",
+      "location": "Remote - India",
+      "description": "Lead a team of six engineers building our agent runtime. Python, LLM, Kubernetes, observability, hiring, mentoring. Remote India. Salary 35-45 LPA. Posted 10 days ago.",
+      "url": "https://demo.nighthunter.local/aurora/em-ai-platform",
+      "posted_raw": "10 days ago",
+      "employment_type": "Full-time"
+    },
+    {
+      "source": "demo",
+      "title": "MLOps Engineer",
+      "company": "Saffron AI",
+      "location": "Hyderabad, India",
+      "description": "Own model serving and training infrastructure. Docker, Kubernetes, MLflow, Terraform, AWS, Python, CI/CD, Prometheus. Hybrid Hyderabad. Salary 20-26 LPA. Posted 15 days ago.",
+      "url": "https://demo.nighthunter.local/saffron/mlops",
+      "posted_raw": "15 days ago",
+      "employment_type": "Full-time"
+    }
+  ]
+}
