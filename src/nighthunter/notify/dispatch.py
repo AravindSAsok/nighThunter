@@ -81,7 +81,7 @@ def send_desktop(settings: Settings, title: str, body: str) -> dict[str, Any]:
     system = platform.system()
     try:
         if system == "Windows":
-            from winotify import Notification  # type: ignore
+            from winotify import Notification
 
             toast = Notification(app_id="NightHunter", title=title, msg=body)
             toast.show()
@@ -100,7 +100,7 @@ def send_desktop(settings: Settings, title: str, body: str) -> dict[str, Any]:
 async def deliver_briefing(settings: Settings, headline: str,
                            top_jobs: list[dict[str, Any]]) -> list[str]:
     """Send the Morning Briefing to every enabled channel."""
-    lines = [f"NightHunter - Morning Briefing", headline, ""]
+    lines = ["NightHunter - Morning Briefing", headline, ""]
     for index, job in enumerate(top_jobs[:5], start=1):
         lines.append(f"{index}. {job.get('title')} at {job.get('company')} "
                      f"({job.get('score')}/100)")

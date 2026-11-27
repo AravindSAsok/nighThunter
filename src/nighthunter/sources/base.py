@@ -118,7 +118,7 @@ class SourceConnector(ABC):
         return HttpClient(ctx, self.id)
 
     @abstractmethod
-    async def search(self, query: SourceQuery, ctx: SourceContext) -> AsyncIterator[RawJob]:
+    def search(self, query: SourceQuery, ctx: SourceContext) -> AsyncIterator[RawJob]:
         """Yield raw jobs. Implementations fail soft: a broken source never fails a hunt."""
         raise NotImplementedError
 

@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from ..core.types import RawJob, SourceQuery
-from .base import SourceConnector, SourceContext, USER_AGENT
+from .base import USER_AGENT, SourceConnector, SourceContext
 
 
 class AdzunaConnector(SourceConnector):
@@ -23,7 +23,7 @@ class AdzunaConnector(SourceConnector):
         return bool(self.settings.adzuna_app_id and self.settings.adzuna_app_key)
 
     def country(self) -> str:
-        geo = " ".join((self.settings.source_toggles.get("adzuna_countries") or [])).lower()
+        geo = " ".join(self.settings.source_toggles.get("adzuna_countries") or []).lower()
         if "us" in geo:
             return "us"
         if "gb" in geo or "uk" in geo:

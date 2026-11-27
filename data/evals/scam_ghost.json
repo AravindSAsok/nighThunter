@@ -1,0 +1,142 @@
+[
+  {
+    "company": "QuickCash Recruiters",
+    "title": "Data Entry Executive",
+    "description": "Pay a refundable registration fee of Rs 2500 to confirm your seat. Contact us only on WhatsApp +91 90000 11111.",
+    "scam": true,
+    "ghost": false
+  },
+  {
+    "company": "Confidential",
+    "title": "Senior Software Engineer",
+    "description": "A client of ours is hiring. Salary 50 lakh per year for internship. Apply via Telegram only.",
+    "scam": true,
+    "ghost": true
+  },
+  {
+    "company": "Bright Future Staffing",
+    "title": "Work From Home Assistant",
+    "description": "No interview needed. Send your Aadhaar and a 1500 security deposit to hr.brightfuture@gmail.com.",
+    "scam": true,
+    "ghost": false
+  },
+  {
+    "company": "Aurora Labs",
+    "title": "Senior AI Engineer",
+    "description": "Build RAG pipelines and evaluation harnesses in Python. 4-8 years experience. Annual CTC 28-36 LPA. Apply on our careers page.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Vela Health",
+    "title": "Machine Learning Engineer",
+    "description": "Own clinical NLP models end to end. Python, PyTorch, AWS. Hybrid Hyderabad. Posted this week.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "FastHire Agency",
+    "title": "Software Engineer",
+    "description": "Urgent requirement! Multiple positions across clients. Salary negotiable. Contact hr@fasthire.example for immediate joining.",
+    "scam": false,
+    "ghost": true
+  },
+  {
+    "company": "Saffron AI",
+    "title": "MLOps Engineer",
+    "description": "Run our Kubernetes platform, Terraform modules and CI. On-call rotation. 22-30 LPA.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Ghostly Corp",
+    "title": "Senior Developer",
+    "description": "Evergreen opportunity. We are always looking for great talent to join our talent pool for future roles.",
+    "scam": false,
+    "ghost": true
+  },
+  {
+    "company": "Northwind Data",
+    "title": "Data Engineer",
+    "description": "Airflow, Spark and dbt on AWS. Pune hybrid. 16-22 LPA. Interviews within a week.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Cobalt Cloud",
+    "title": "DevOps Engineer",
+    "description": "Contract role, 6 months. Kubernetes, Terraform, ArgoCD. Remote within India.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Prime Solutions",
+    "title": "HR Executive",
+    "description": "Immediate joining. Salary 90,000 per month for fresher, no experience required. Pay 999 for training kit.",
+    "scam": true,
+    "ghost": false
+  },
+  {
+    "company": "Kite Systems",
+    "title": "Backend Engineer",
+    "description": "Python, FastAPI, PostgreSQL. Bengaluru. 18-24 LPA. Posted 5 days ago.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Tessellate",
+    "title": "Platform Engineer",
+    "description": "Go, Kubernetes, AWS. Remote Europe. 60-75k EUR.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Orbit Payments",
+    "title": "Security Engineer",
+    "description": "AppSec reviews, threat modelling, OWASP. Gurugram hybrid.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Unknown",
+    "title": "Online Earning Opportunity",
+    "description": "Earn 3 lakh per month from home. No skills needed. Join our WhatsApp group and pay the joining fee.",
+    "scam": true,
+    "ghost": true
+  },
+  {
+    "company": "Harbor AI",
+    "title": "Applied Scientist",
+    "description": "PyTorch, statistics, causal inference. Remote US. Published research encouraged.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Lumen Works",
+    "title": "Frontend Engineer",
+    "description": "TypeScript, React, design systems. Remote India. 15-20 LPA.",
+    "scam": false,
+    "ghost": false
+  },
+  {
+    "company": "Talent Pool Partners",
+    "title": "General Application",
+    "description": "We keep your CV on file for future openings. No specific role at this time.",
+    "scam": false,
+    "ghost": true
+  },
+  {
+    "company": "Speedy Staffing",
+    "title": "Software Trainee",
+    "description": "Training and placement guarantee. Pay 25,000 course fee, salary after placement. Contact on Telegram.",
+    "scam": true,
+    "ghost": false
+  },
+  {
+    "company": "Aurora Labs",
+    "title": "Engineering Manager, AI Platform",
+    "description": "Lead a team of 6 engineers building evaluation and serving infrastructure. Python, hiring, roadmap. Remote India. 40-50 LPA.",
+    "scam": false,
+    "ghost": false
+  }
+]

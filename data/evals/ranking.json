@@ -1,0 +1,1212 @@
+[
+  {
+    "id": "rank-01",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "senior",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "LLM"
+        },
+        {
+          "name": "RAG"
+        },
+        {
+          "name": "FastAPI"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "Senior AI Engineer"
+      ],
+      "locations": [
+        "Remote - India"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Python",
+        "LLM"
+      ],
+      "salary_floor": 2000000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "senior"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "Senior AI Engineer",
+        "company": "Aurora Labs",
+        "location": "Remote - India",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "LLM",
+          "RAG",
+          "FastAPI"
+        ],
+        "salary_min": 2500000,
+        "salary_max": 3300000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "We are hiring a Senior AI Engineer to build production systems. We are hiring a Senior AI Engineer to build production systems. We are hiring a Senior AI Engineer to build production systems. We are hiring a Senior AI Engineer to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "AI Developer",
+        "company": "Northwind Data",
+        "location": "Remote - India",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "LLM",
+          "RAG"
+        ],
+        "salary_min": 2200000,
+        "salary_max": 2500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "AI Developer role with a modern stack. AI Developer role with a modern stack. AI Developer role with a modern stack. AI Developer role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Generalist",
+        "company": "Orbit Payments",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Generalist position, unrelated to engineering. Generalist position, unrelated to engineering. Generalist position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-02",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "senior",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "LLM"
+        },
+        {
+          "name": "PyTorch"
+        },
+        {
+          "name": "RAG"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "LLM Engineer"
+      ],
+      "locations": [
+        "Remote - Worldwide"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Python",
+        "LLM"
+      ],
+      "salary_floor": 2500000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "senior"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "LLM Engineer",
+        "company": "Vela Health",
+        "location": "Remote - Worldwide",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "LLM",
+          "PyTorch",
+          "RAG"
+        ],
+        "salary_min": 3000000,
+        "salary_max": 3800000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "We are hiring a LLM Engineer to build production systems. We are hiring a LLM Engineer to build production systems. We are hiring a LLM Engineer to build production systems. We are hiring a LLM Engineer to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "LLM Developer",
+        "company": "Kite Systems",
+        "location": "Remote - Worldwide",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "LLM",
+          "PyTorch"
+        ],
+        "salary_min": 2700000,
+        "salary_max": 3000000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "LLM Developer role with a modern stack. LLM Developer role with a modern stack. LLM Developer role with a modern stack. LLM Developer role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Carpenter",
+        "company": "Cobalt Cloud",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Carpenter position, unrelated to engineering. Carpenter position, unrelated to engineering. Carpenter position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-03",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "mid",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "FastAPI"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "Docker"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "Backend Engineer"
+      ],
+      "locations": [
+        "Bengaluru"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Python",
+        "FastAPI"
+      ],
+      "salary_floor": 1300000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "mid"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "Backend Engineer",
+        "company": "Saffron AI",
+        "location": "Bengaluru",
+        "work_mode": "hybrid",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "salary_min": 1800000,
+        "salary_max": 2600000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "mid",
+        "employment_type": "full-time",
+        "description": "We are hiring a Backend Engineer to build production systems. We are hiring a Backend Engineer to build production systems. We are hiring a Backend Engineer to build production systems. We are hiring a Backend Engineer to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "Backend Developer",
+        "company": "Lumen Works",
+        "location": "Bengaluru",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL"
+        ],
+        "salary_min": 1500000,
+        "salary_max": 1800000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "mid",
+        "employment_type": "full-time",
+        "description": "Backend Developer role with a modern stack. Backend Developer role with a modern stack. Backend Developer role with a modern stack. Backend Developer role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Graphic Designer",
+        "company": "Harbor AI",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Graphic Designer position, unrelated to engineering. Graphic Designer position, unrelated to engineering. Graphic Designer position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-04",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "senior",
+      "skills": [
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Terraform"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "MLOps Engineer"
+      ],
+      "locations": [
+        "Hyderabad"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Kubernetes",
+        "AWS"
+      ],
+      "salary_floor": 1700000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "senior"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "MLOps Engineer",
+        "company": "Tessellate",
+        "location": "Hyderabad",
+        "work_mode": "hybrid",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Kubernetes",
+          "AWS",
+          "Python",
+          "Terraform"
+        ],
+        "salary_min": 2200000,
+        "salary_max": 3000000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "We are hiring a MLOps Engineer to build production systems. We are hiring a MLOps Engineer to build production systems. We are hiring a MLOps Engineer to build production systems. We are hiring a MLOps Engineer to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "MLOps Developer",
+        "company": "Orbit Payments",
+        "location": "Hyderabad",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Kubernetes",
+          "AWS",
+          "Python"
+        ],
+        "salary_min": 1900000,
+        "salary_max": 2200000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "MLOps Developer role with a modern stack. MLOps Developer role with a modern stack. MLOps Developer role with a modern stack. MLOps Developer role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Sales Executive",
+        "company": "Aurora Labs",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Sales Executive position, unrelated to engineering. Sales Executive position, unrelated to engineering. Sales Executive position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-05",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "mid",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Spark"
+        },
+        {
+          "name": "SQL"
+        },
+        {
+          "name": "Airflow"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "Data Engineer"
+      ],
+      "locations": [
+        "Pune"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Python",
+        "Spark"
+      ],
+      "salary_floor": 1100000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "mid"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "Data Engineer",
+        "company": "Northwind Data",
+        "location": "Pune",
+        "work_mode": "hybrid",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "Spark",
+          "SQL",
+          "Airflow"
+        ],
+        "salary_min": 1600000,
+        "salary_max": 2400000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "mid",
+        "employment_type": "full-time",
+        "description": "We are hiring a Data Engineer to build production systems. We are hiring a Data Engineer to build production systems. We are hiring a Data Engineer to build production systems. We are hiring a Data Engineer to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "Data Developer",
+        "company": "Cobalt Cloud",
+        "location": "Pune",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "Spark",
+          "SQL"
+        ],
+        "salary_min": 1300000,
+        "salary_max": 1600000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "mid",
+        "employment_type": "full-time",
+        "description": "Data Developer role with a modern stack. Data Developer role with a modern stack. Data Developer role with a modern stack. Data Developer role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Nurse",
+        "company": "Vela Health",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Nurse position, unrelated to engineering. Nurse position, unrelated to engineering. Nurse position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-06",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "mid",
+      "skills": [
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "React"
+        },
+        {
+          "name": "CSS"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "Frontend Engineer"
+      ],
+      "locations": [
+        "Remote - India"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "TypeScript",
+        "React"
+      ],
+      "salary_floor": 1000000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "mid"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "Frontend Engineer",
+        "company": "Kite Systems",
+        "location": "Remote - India",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "TypeScript",
+          "React",
+          "CSS"
+        ],
+        "salary_min": 1500000,
+        "salary_max": 2300000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "mid",
+        "employment_type": "full-time",
+        "description": "We are hiring a Frontend Engineer to build production systems. We are hiring a Frontend Engineer to build production systems. We are hiring a Frontend Engineer to build production systems. We are hiring a Frontend Engineer to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "Frontend Developer",
+        "company": "Harbor AI",
+        "location": "Remote - India",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "TypeScript",
+          "React",
+          "CSS"
+        ],
+        "salary_min": 1200000,
+        "salary_max": 1500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "mid",
+        "employment_type": "full-time",
+        "description": "Frontend Developer role with a modern stack. Frontend Developer role with a modern stack. Frontend Developer role with a modern stack. Frontend Developer role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Legal Counsel",
+        "company": "Saffron AI",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Legal Counsel position, unrelated to engineering. Legal Counsel position, unrelated to engineering. Legal Counsel position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-07",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "lead",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Leadership"
+        },
+        {
+          "name": "Hiring"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "Engineering Manager"
+      ],
+      "locations": [
+        "Remote - India"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Python",
+        "Leadership"
+      ],
+      "salary_floor": 3500000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "lead"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "Engineering Manager",
+        "company": "Lumen Works",
+        "location": "Remote - India",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "Leadership",
+          "Hiring"
+        ],
+        "salary_min": 4000000,
+        "salary_max": 4800000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "lead",
+        "employment_type": "full-time",
+        "description": "We are hiring a Engineering Manager to build production systems. We are hiring a Engineering Manager to build production systems. We are hiring a Engineering Manager to build production systems. We are hiring a Engineering Manager to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "Developering Manager",
+        "company": "Aurora Labs",
+        "location": "Remote - India",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "Leadership",
+          "Hiring"
+        ],
+        "salary_min": 3700000,
+        "salary_max": 4000000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "lead",
+        "employment_type": "full-time",
+        "description": "Developering Manager role with a modern stack. Developering Manager role with a modern stack. Developering Manager role with a modern stack. Developering Manager role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Chef",
+        "company": "Tessellate",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Chef position, unrelated to engineering. Chef position, unrelated to engineering. Chef position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-08",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "senior",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "PyTorch"
+        },
+        {
+          "name": "Statistics"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "Applied Scientist"
+      ],
+      "locations": [
+        "Remote - US"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Python",
+        "PyTorch"
+      ],
+      "salary_floor": 4500000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "senior"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "Applied Scientist",
+        "company": "Orbit Payments",
+        "location": "Remote - US",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "PyTorch",
+          "Statistics"
+        ],
+        "salary_min": 5000000,
+        "salary_max": 5800000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "We are hiring a Applied Scientist to build production systems. We are hiring a Applied Scientist to build production systems. We are hiring a Applied Scientist to build production systems. We are hiring a Applied Scientist to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "Applied Scientist",
+        "company": "Vela Health",
+        "location": "Remote - US",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "PyTorch",
+          "Statistics"
+        ],
+        "salary_min": 4700000,
+        "salary_max": 5000000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "Applied Scientist role with a modern stack. Applied Scientist role with a modern stack. Applied Scientist role with a modern stack. Applied Scientist role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Teacher",
+        "company": "Northwind Data",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Teacher position, unrelated to engineering. Teacher position, unrelated to engineering. Teacher position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-09",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "senior",
+      "skills": [
+        {
+          "name": "Go"
+        },
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "AWS"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "Platform Engineer"
+      ],
+      "locations": [
+        "Remote - Europe"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Go",
+        "Kubernetes"
+      ],
+      "salary_floor": 3000000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "senior"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "Platform Engineer",
+        "company": "Cobalt Cloud",
+        "location": "Remote - Europe",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Go",
+          "Kubernetes",
+          "AWS"
+        ],
+        "salary_min": 3500000,
+        "salary_max": 4300000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "We are hiring a Platform Engineer to build production systems. We are hiring a Platform Engineer to build production systems. We are hiring a Platform Engineer to build production systems. We are hiring a Platform Engineer to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "Platform Developer",
+        "company": "Saffron AI",
+        "location": "Remote - Europe",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Go",
+          "Kubernetes",
+          "AWS"
+        ],
+        "salary_min": 3200000,
+        "salary_max": 3500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "senior",
+        "employment_type": "full-time",
+        "description": "Platform Developer role with a modern stack. Platform Developer role with a modern stack. Platform Developer role with a modern stack. Platform Developer role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Driver",
+        "company": "Kite Systems",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Driver position, unrelated to engineering. Driver position, unrelated to engineering. Driver position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "rank-10",
+    "profile": {
+      "name": "Candidate",
+      "seniority": "mid",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "AppSec"
+        },
+        {
+          "name": "OWASP"
+        }
+      ],
+      "years_experience": 8
+    },
+    "prefs": {
+      "roles": [
+        "Security Engineer"
+      ],
+      "locations": [
+        "Gurugram"
+      ],
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "must_have_skills": [
+        "Python",
+        "AppSec"
+      ],
+      "salary_floor": 1500000,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "seniority": [
+        "mid"
+      ]
+    },
+    "jobs": [
+      {
+        "title": "Security Engineer",
+        "company": "Harbor AI",
+        "location": "Gurugram",
+        "work_mode": "hybrid",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "AppSec",
+          "OWASP"
+        ],
+        "salary_min": 2000000,
+        "salary_max": 2800000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "mid",
+        "employment_type": "full-time",
+        "description": "We are hiring a Security Engineer to build production systems. We are hiring a Security Engineer to build production systems. We are hiring a Security Engineer to build production systems. We are hiring a Security Engineer to build production systems. ",
+        "posted_at_days": 3,
+        "trust_score": 90,
+        "ghost_score": 5
+      },
+      {
+        "title": "Security Developer",
+        "company": "Tessellate",
+        "location": "Gurugram",
+        "work_mode": "remote",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Python",
+          "AppSec",
+          "OWASP"
+        ],
+        "salary_min": 1700000,
+        "salary_max": 2000000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "mid",
+        "employment_type": "full-time",
+        "description": "Security Developer role with a modern stack. Security Developer role with a modern stack. Security Developer role with a modern stack. Security Developer role with a modern stack. ",
+        "posted_at_days": 10,
+        "trust_score": 88,
+        "ghost_score": 10
+      },
+      {
+        "title": "Receptionist",
+        "company": "Lumen Works",
+        "location": "Chennai",
+        "work_mode": "onsite",
+        "countries": [
+          "IN"
+        ],
+        "skills": [
+          "Excel"
+        ],
+        "salary_min": 400000,
+        "salary_max": 500000,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "junior",
+        "employment_type": "full-time",
+        "description": "Receptionist position, unrelated to engineering. Receptionist position, unrelated to engineering. Receptionist position, unrelated to engineering. ",
+        "posted_at_days": 40,
+        "trust_score": 80,
+        "ghost_score": 20
+      }
+    ],
+    "labels": [
+      2,
+      1,
+      0
+    ]
+  }
+]

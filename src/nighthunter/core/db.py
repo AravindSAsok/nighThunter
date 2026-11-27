@@ -48,8 +48,8 @@ def get_engine(settings: Settings | None = None, *, fresh: bool = False) -> Engi
     global _ENGINE, _ENGINE_URL
     settings = settings or get_settings()
     url = settings.resolved_database_url
-    if fresh or _ENGINE is None or _ENGINE_URL != url:
-        if _ENGINE is not None and _ENGINE_URL == url and fresh:
+    if fresh or _ENGINE is None or url != _ENGINE_URL:
+        if _ENGINE is not None and url == _ENGINE_URL and fresh:
             _ENGINE.dispose()
         _ENGINE = build_engine(url)
         _ENGINE_URL = url
@@ -103,3 +103,13 @@ def reset_engine() -> None:
         _ENGINE.dispose()
     _ENGINE = None
     _ENGINE_URL = None
+
+
+def col(expression: object) -> Any:
+    """Return a SQLModel column expression unchanged.
+
+    SQLModel types class attributes as their *value* type, so ``Model.field.desc()``
+    and ``Model.flag.is_(True)`` look wrong to mypy. Wrapping the attribute in this
+    no-op keeps the runtime SQL identical and the type checker honest.
+    """
+    return expression

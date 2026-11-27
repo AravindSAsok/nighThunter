@@ -13,9 +13,16 @@ from ...agents.base import AgentContext
 from ...agents.tailor import TailorAgent
 from ...agents.tracker import TrackerAgent
 from ...core.config import Settings
-from ...core.db import session_scope
+from ...core.db import col, session_scope
 from ...core.models import (
-    Application, Artifact, Feedback, Job, JobScore, Resume, UserProfile, utcnow,
+    Application,
+    Artifact,
+    Feedback,
+    Job,
+    JobScore,
+    Resume,
+    UserProfile,
+    utcnow,
 )
 from ...documents.resume_render import export_resume
 from ..deps import require_token, settings_dep
@@ -57,8 +64,9 @@ async def list_jobs(q: str = "", bucket: str = "", source: str = "", remote: boo
     with session_scope(settings) as session:
         jobs = session.exec(select(Job)).all()
         latest: dict[int, JobScore] = {}
-        for score in session.exec(select(JobScore).order_by(JobScore.id.asc())).all():
-            latest[int(score.job_id or 0)] = score
+        for row_score in session.exec(
+                select(JobScore).order_by(col(JobScore.id).asc())).all():
+            latest[int(row_score.job_id or 0)] = row_score
         rows = []
         for job in jobs:
             score = latest.get(int(job.id or 0))
@@ -89,7 +97,7 @@ async def get_job(job_id: int, settings: Settings = Depends(settings_dep)) -> di
         if job is None:
             raise HTTPException(404, "job not found")
         score = session.exec(select(JobScore).where(JobScore.job_id == job_id)
-                             .order_by(JobScore.id.desc()).limit(1)).first()
+                             .order_by(col(JobScore.id).desc()).limit(1)).first()
         artifacts = session.exec(select(Artifact).where(Artifact.job_id == job_id)).all()
         application = session.exec(select(Application).where(Application.job_id == job_id)).first()
         payload = _job_payload(job, score)
@@ -133,7 +141,7 @@ async def tailor(payload: TailorRequest, settings: Settings = Depends(settings_d
         job = session.get(Job, payload.job_id)
         if job is None:
             raise HTTPException(404, "job not found")
-        resume = session.exec(select(Resume).where(Resume.is_base.is_(True))).first()
+        resume = session.exec(select(Resume).where(col(Resume.is_base).is_(True))).first()
         profile = session.exec(select(UserProfile).limit(1)).first()
         job_payload = _job_payload(job, None)
         base = (resume.json_resume if resume else None) or (
@@ -170,7 +178,7 @@ async def list_artifacts(job_id: int | None = None, kind: str = "",
             query = query.where(Artifact.job_id == job_id)
         if kind:
             query = query.where(Artifact.kind == kind)
-        rows = session.exec(query.order_by(Artifact.id.desc()).limit(100)).all()
+        rows = session.exec(query.order_by(col(Artifact.id).desc()).limit(100)).all()
         return [{"id": a.id, "job_id": a.job_id, "kind": a.kind, "title": a.title,
                  "format": a.format, "body": a.body, "truth_check": a.truth_check,
                  "critic": a.critic, "keyword_coverage": a.keyword_coverage,
@@ -230,7 +238,7 @@ async def export_artifact(artifact_id: int, fmt: str = "pdf",
 async def pipeline(settings: Settings = Depends(settings_dep)) -> dict:
     with session_scope(settings) as session:
         applications = session.exec(select(Application)
-                                    .order_by(Application.position.asc())).all()
+                                    .order_by(col(Application.position).asc())).all()
         jobs = {job.id: job for job in session.exec(select(Job)).all()}
         columns: dict[str, list[dict[str, Any]]] = {
             stage: [] for stage in ["saved", "preparing", "applied", "screening",

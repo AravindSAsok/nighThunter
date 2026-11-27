@@ -123,7 +123,6 @@ def mock_json(schema: type[BaseModel], prompt: str) -> dict[str, Any]:
 def mock_text(task: str, prompt: str) -> str:
     words = keywords(prompt, 10)
     topic = ", ".join(words[:6]) or "the role"
-    seed = _seed(task, prompt[:400])
     if task == "writer":
         return (
             "Dear Hiring Team,\n\n"

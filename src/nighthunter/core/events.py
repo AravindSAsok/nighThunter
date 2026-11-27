@@ -20,7 +20,7 @@ EventKind = Literal[
 @dataclass
 class Event:
     agent: str
-    kind: EventKind
+    kind: EventKind | str
     message: str = ""
     data: dict[str, Any] = field(default_factory=dict)
     hunt_id: int | None = None
@@ -54,7 +54,7 @@ class EventBus:
             self._subscribers.remove(queue)
 
     def emit(
-        self, agent: str, kind: EventKind, message: str = "",
+        self, agent: str, kind: EventKind | str, message: str = "",
         data: dict[str, Any] | None = None, hunt_id: int | None = None,
     ) -> Event:
         self._seq += 1
@@ -62,15 +62,13 @@ class EventBus:
                       hunt_id=hunt_id, seq=self._seq)
         self._history.append(event)
         for queue in list(self._subscribers):
-            try:
+            # slow consumer: drop, never block agents
+            with contextlib.suppress(asyncio.QueueFull):
                 queue.put_nowait(event)
-            except asyncio.QueueFull:  # slow consumer: drop, never block agents
-                pass
         if callable(self.sink):
-            try:
+            # persistence must never break a hunt
+            with contextlib.suppress(Exception):
                 self.sink(event)
-            except Exception:  # persistence must never break a hunt
-                pass
         return event
 
     def history(self, since: int = 0, hunt_id: int | None = None) -> list[Event]:

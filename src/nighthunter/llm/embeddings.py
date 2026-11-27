@@ -9,7 +9,8 @@ from __future__ import annotations
 import hashlib
 import math
 import re
-from typing import Protocol, Sequence
+from collections.abc import Sequence
+from typing import Protocol
 
 import numpy as np
 
@@ -55,7 +56,7 @@ class FastEmbedder:  # pragma: no cover - optional dependency, opt-in only
     """Local ONNX embedder. Downloaded during setup/doctor, never in tests."""
 
     def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5") -> None:
-        from fastembed import TextEmbedding  # type: ignore
+        from fastembed import TextEmbedding
 
         self._model = TextEmbedding(model_name=model_name)
         self.name = model_name

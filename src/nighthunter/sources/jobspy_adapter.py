@@ -26,7 +26,7 @@ class JobSpyConnector(SourceConnector):
 
     async def search(self, query: SourceQuery, ctx: SourceContext) -> AsyncIterator[RawJob]:
         try:
-            from jobspy import scrape_jobs  # type: ignore
+            from jobspy import scrape_jobs
         except Exception as exc:  # dependency not installed -> explicit, contained failure
             raise RuntimeError(
                 "python-jobspy is not installed. Install it with "

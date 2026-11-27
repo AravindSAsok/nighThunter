@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..core.types import RawJob, SourceQuery
+from ..core.types import SourceQuery
 from ..sources.ats import board_probe_candidates
 from ..sources.base import SourceContext
 from ..sources.registry import SourceRegistry
@@ -22,11 +22,11 @@ class CompanyDiscoveryAgent(BaseAgent):
 
     async def execute(self, state: dict[str, Any]) -> dict[str, Any]:
         if state.get("is_demo"):
-            boards = [{"company": name.title(), "ats": "demo", "token": name}
-                      for name in SEED_COMPANIES[:6]]
+            demo_boards = [{"company": name.title(), "ats": "demo", "token": name}
+                           for name in SEED_COMPANIES[:6]]
             self.ctx.emit(self.name, "reasoning",
-                          f"Demo: {len(boards)} ATS boards resolved (no network)")
-            return {"boards": boards, "first_party_jobs": []}
+                          f"Demo: {len(demo_boards)} ATS boards resolved (no network)")
+            return {"boards": demo_boards, "first_party_jobs": []}
 
         registry = SourceRegistry(self.ctx.settings)
         ctx = SourceContext(settings=self.ctx.settings, budget=self.ctx.budget, max_jobs=10)

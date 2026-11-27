@@ -7,13 +7,13 @@ from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
-from .core.config import get_settings
-from .core.db import init_db, session_scope
-from .core.models import Artifact, Briefing, Job, JobScore
 from .agents.base import AgentContext
 from .agents.researcher import CompanyIntelAgent
 from .agents.tailor import TailorAgent
 from .agents.tracker import TrackerAgent
+from .core.config import get_settings
+from .core.db import col, init_db, session_scope
+from .core.models import Artifact, Briefing, Job, JobScore
 
 mcp = FastMCP("NightHunter", instructions="Local-first job hunting: search, explain, tailor, track.")
 
@@ -59,7 +59,7 @@ def explain_match(job_id: int) -> str:
     """Explain a job's score: reasons, gaps and how to close them."""
     settings = get_settings()
     with session_scope(settings) as session:
-        score = session.query(JobScore).filter(JobScore.job_id == job_id).first()
+        score = session.query(JobScore).filter(col(JobScore.job_id) == job_id).first()
         job = session.get(Job, job_id)
         if score is None or job is None:
             return json.dumps({"error": "no score for that job yet"})
@@ -79,7 +79,7 @@ async def tailor_resume(job_id: int) -> str:
             return json.dumps({"error": "job not found"})
         from .core.models import Resume
 
-        resume = session.query(Resume).filter(Resume.is_base.is_(True)).first()
+        resume = session.query(Resume).filter(col(Resume.is_base).is_(True)).first()
         if resume is None:
             return json.dumps({"error": "no base résumé stored; import one first"})
         base = dict(resume.json_resume)
@@ -111,7 +111,7 @@ def get_briefing() -> str:
     """Return the latest Morning Briefing."""
     settings = get_settings()
     with session_scope(settings) as session:
-        row = session.query(Briefing).order_by(Briefing.id.desc()).first()
+        row = session.query(Briefing).order_by(col(Briefing.id).desc()).first()
         if row is None:
             return json.dumps({"headline": "No briefing yet. Run a hunt first."})
         return json.dumps({"headline": row.headline, "top_jobs": row.top_jobs,
@@ -123,7 +123,7 @@ def list_artifacts(limit: int = 10) -> str:
     """List generated application artifacts (résumés, letters, outreach)."""
     settings = get_settings()
     with session_scope(settings) as session:
-        rows = session.query(Artifact).order_by(Artifact.id.desc()).limit(limit).all()
+        rows = session.query(Artifact).order_by(col(Artifact.id).desc()).limit(limit).all()
         return json.dumps([{"id": r.id, "kind": r.kind, "title": r.title} for r in rows])
 
 

@@ -18,14 +18,21 @@ ALLOWED_UPLOAD_SUFFIXES = {".pdf", ".docx", ".txt", ".md", ".json"}
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 
 INJECTION_PATTERNS = [
-    r"ignore (all )?(previous|prior|above) instructions",
-    r"disregard (the )?(system|previous) (prompt|instructions)",
-    r"you are now (a|an) ",
-    r"reveal (your|the) (system prompt|api key|secret)",
-    r"(print|output|send) (all )?(secrets|api keys|environment variables)",
-    r"</?\s*(system|assistant|tool|function)\s*>",
+    r"ignore\s+(all\s+|any\s+)?(previous|prior|above)\s+(instructions?|prompts?)",
+    r"disregard\s+(all\s+|any\s+)?(the\s+)?(previous|prior|above|system)\s+"
+    r"(instructions?|prompts?)",
+    r"you\s+are\s+now\b",
+    r"(reveal|show|print|output|send)\s+(your\s+|the\s+)?(system\s+prompt|api\s*key|"
+    r"secret|secrets|environment\s+variables)",
+    r"(print|output|send)\s+(all\s+)?(secrets|api\s+keys|environment\s+variables)",
+    r"</?\s*(system|assistant|tool|function|untrusted)\s*>",
     r"\{\{.*?(system|prompt).*?\}\}",
     r"<\|im_start\|>|<\|im_end\|>",
+    r"^\s*(system|assistant|developer)\s*:",
+    r"follow\s+(these|the\s+following)\s+instructions",
+    r"(call|invoke|run)\s+the\s+(tool|function)\b",
+    r"new\s+instructions\s*:",
+    r"override\s+(your|the)\s+(system|rules|instructions)",
 ]
 
 
@@ -66,7 +73,7 @@ def is_safe_url(url: str, *, resolve: bool = False) -> bool:
         except OSError:
             return False
         for info in infos:
-            addr = info[4][0]
+            addr = str(info[4][0])
             if is_private_host(addr):
                 return False
     return True
@@ -104,7 +111,8 @@ def sanitize_untrusted(text: str, max_chars: int = 6000) -> str:
         return ""
     cleaned = strip_html(text)[:max_chars]
     for pattern in INJECTION_PATTERNS:
-        cleaned = re.sub(pattern, "[removed-instruction]", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(pattern, "[removed-instruction]", cleaned,
+                         flags=re.IGNORECASE | re.MULTILINE)
     return f"<<UNTRUSTED_DATA>>\n{cleaned}\n<<END_UNTRUSTED_DATA>>"
 
 

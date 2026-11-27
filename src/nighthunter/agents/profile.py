@@ -5,7 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from ..documents.resume_parse import (
-    build_profile, github_signals, parse_resume, parse_resume_text, synthetic_profile,
+    build_profile,
+    github_signals,
+    parse_resume,
+    synthetic_profile,
 )
 from .base import BaseAgent
 

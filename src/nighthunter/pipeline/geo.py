@@ -92,9 +92,9 @@ def normalize_location(location: str, description: str = "") -> GeoInfo:
     lowered = f"{raw} {description[:600] if description else ''}".lower()
     cities: list[str] = []
     for alias, canonical in CITY_ALIASES.items():
-        if re.search(rf"(?<![a-z]){re.escape(alias)}(?![a-z])", raw.lower() or lowered):
-            if canonical not in cities and canonical != "Remote":
-                cities.append(canonical)
+        if (re.search(rf"(?<![a-z]){re.escape(alias)}(?![a-z])", raw.lower() or lowered)
+                and canonical not in cities and canonical != "Remote"):
+            cities.append(canonical)
     work_mode = "unknown"
     for pattern, mode in REMOTE_PATTERNS:
         if re.search(pattern, lowered):
@@ -104,14 +104,14 @@ def normalize_location(location: str, description: str = "") -> GeoInfo:
         work_mode = "remote"
     countries: list[str] = []
     for token, code in COUNTRY_HINTS.items():
-        if re.search(rf"(?<![a-z]){re.escape(token)}(?![a-z])", lowered):
-            if code not in countries:
-                countries.append(code)
-    for city in cities:
-        code = CITY_COUNTRY.get(city)
-        if code and code not in countries:
+        if (re.search(rf"(?<![a-z]){re.escape(token)}(?![a-z])", lowered)
+                and code not in countries):
             countries.append(code)
-    regions = [m.group(1).strip().title() for m in _REGION_RE.finditer(raw or "")]
+    for city in cities:
+        city_code = CITY_COUNTRY.get(city)
+        if city_code and city_code not in countries:
+            countries.append(city_code)
+    regions = [(m.group(1) or "").strip().title() for m in _REGION_RE.finditer(raw or "")]
     parts = list(cities) or ([raw] if raw else [])
     if work_mode in {"remote", "hybrid"}:
         prefix = "Remote" if work_mode == "remote" else "Hybrid"

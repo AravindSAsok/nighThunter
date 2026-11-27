@@ -20,11 +20,10 @@ async def run_night_shift(settings: Settings | None = None, is_demo: bool = Fals
     init_db(settings)
     state = await run_hunt(HuntOptions(mode="D", is_demo=is_demo, trigger="schedule"), settings)
     briefing = state.get("briefing") or {}
-    delivered: dict[str, Any] = {}
+    delivered: dict[str, Any] | list[str] = {}
     if deliver and briefing.get("headline"):
-        delivered = await deliver_briefing(settings, str(briefing["headline"]),
-                                           body=str(briefing.get("body", "")),
-                                           briefing=briefing)
+        top_jobs = [dict(job) for job in (briefing.get("top_jobs") or [])][:5]
+        delivered = await deliver_briefing(settings, str(briefing["headline"]), top_jobs)
     return {"hunt_id": state.get("hunt_id"), "summary": state.get("summary", ""),
             "briefing": briefing.get("headline", ""), "delivered": delivered}
 

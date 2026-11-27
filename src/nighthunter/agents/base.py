@@ -79,12 +79,12 @@ class BaseAgent:
         if run_id is not None:
             try:
                 with session_scope(self.ctx.settings) as session:
-                    row = session.get(AgentRun, run_id)
-                    if row is not None:
-                        row.status = "error" if output.get("error") else "done"
-                        row.output = _summarize(output)
-                        row.error = str(output.get("error", ""))[:500]
-                        row.finished_at = utcnow()
+                    stored: AgentRun | None = session.get(AgentRun, run_id)
+                    if stored is not None:
+                        stored.status = "error" if output.get("error") else "done"
+                        stored.output = _summarize(output)
+                        stored.error = str(output.get("error", ""))[:500]
+                        stored.finished_at = utcnow()
             except Exception:
                 pass
         return output

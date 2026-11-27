@@ -120,7 +120,7 @@ def parse_resume_text(text: str) -> dict[str, Any]:
                                          or sections.get("certificates") or [])
     ]
     return {
-        "basics": {"name": name, "label": header[1] if len(header) > 1 and not name == header[1]
+        "basics": {"name": name, "label": header[1] if len(header) > 1 and name != header[1]
                    else "", "email": email_match.group(0) if email_match else "",
                    "summary": summary, "location": {"city": "", "countryCode": ""}},
         "work": work, "education": education, "skills": [{"name": s} for s in skills],

@@ -11,8 +11,13 @@ from ..core.config import Settings, get_settings
 from ..core.logging import get_logger
 from ..core.types import RawJob, SourceQuery
 from .aggregators import (
-    ArbeitnowConnector, HimalayasConnector, JobicyConnector, MuseConnector,
-    RemotiveConnector, RemoteOKConnector, WWRConnector,
+    ArbeitnowConnector,
+    HimalayasConnector,
+    JobicyConnector,
+    MuseConnector,
+    RemoteOKConnector,
+    RemotiveConnector,
+    WWRConnector,
 )
 from .ats import ATS_CONNECTORS
 from .base import SourceConnector, SourceContext
@@ -44,7 +49,7 @@ class SourceRegistry:
             HimalayasConnector, MuseConnector, WWRConnector, HNWhoIsHiringConnector,
             *KEYED_CONNECTORS, JobSpyConnector,
         ]
-        self._connectors = {cls.id: cls(self.settings) for cls in connector_classes}
+        self._connectors = {cls.id: cls(self.settings) for cls in connector_classes}  # type: ignore[abstract]
 
     # ------------------------------------------------------------------ read
     def all(self) -> list[SourceConnector]:

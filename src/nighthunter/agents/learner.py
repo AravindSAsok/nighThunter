@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
-from ..core.db import session_scope
+from ..core.db import col, session_scope
 from ..core.models import Feedback, Setting, utcnow
 from .base import BaseAgent
 
@@ -17,7 +17,7 @@ class LearnerAgent(BaseAgent):
     def load_model(self) -> dict[str, Any]:
         with session_scope(self.ctx.settings) as session:
             row = session.query(Setting).filter(
-                Setting.key == "learning_model").first()
+                col(Setting.key) == "learning_model").first()
             if row is None:
                 return {"title_weights": {}, "company_weights": {}, "query_priors": {},
                         "updated_at": ""}
@@ -26,7 +26,7 @@ class LearnerAgent(BaseAgent):
     def save_model(self, model: dict[str, Any]) -> None:
         model["updated_at"] = utcnow().isoformat()
         with session_scope(self.ctx.settings) as session:
-            row = session.query(Setting).filter(Setting.key == "learning_model").first()
+            row = session.query(Setting).filter(col(Setting.key) == "learning_model").first()
             if row is None:
                 row = Setting(key="learning_model", value=model)
                 session.add(row)
@@ -64,7 +64,7 @@ class LearnerAgent(BaseAgent):
 
     async def execute(self, state: dict[str, Any]) -> dict[str, Any]:
         with session_scope(self.ctx.settings) as session:
-            rows = session.query(Feedback).order_by(Feedback.id.desc()).limit(500).all()
+            rows = session.query(Feedback).order_by(col(Feedback.id).desc()).limit(500).all()
             feedback = [{"action": r.action, "reason": r.reason, "payload": r.payload or {}}
                         for r in rows]
         model = self.rebuild(feedback)

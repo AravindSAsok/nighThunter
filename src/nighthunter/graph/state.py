@@ -17,7 +17,10 @@ class HuntState(TypedDict, total=False):
     resume_bytes: bytes | None
     resume_filename: str
     plan: dict[str, Any]
+    profile: dict[str, Any]
     query: dict[str, Any]
+    query_priors: dict[str, Any]
+    bias: dict[str, Any]
     search_queries: list[str]
     raw_jobs: list[dict[str, Any]]
     first_party_jobs: list[dict[str, Any]]
@@ -28,10 +31,24 @@ class HuntState(TypedDict, total=False):
     artifacts: list[dict[str, Any]]
     reviews: list[dict[str, Any]]
     company_briefs: dict[str, dict[str, Any]]
+    boards: list[dict[str, Any]]
     briefing: dict[str, Any]
     analysis: dict[str, Any]
-    prep: list[dict[str, Any]]
+    market: dict[str, Any]
+    copilot: dict[str, Any]
+    interview_prep: list[dict[str, Any]]
+    ics: str
     tracker: dict[str, Any]
+    dedupe: dict[str, Any]
+    diff: dict[str, Any]
+    triage: dict[str, Any]
+    summary: str
+    budget: dict[str, Any]
+    tailor_top_k: int
+    writer_top_k: int
+    coach_top_k: int
+    intel_top_k: int
+    tracker_top_k: int
     replans: int
     stage: str
     errors: list[str]
@@ -69,10 +86,10 @@ class HuntControl:
         self.cancelled = True
         self.resume()
 
-    async def wait_if_paused(self, timeout: float = 300.0) -> None:
+    async def wait_if_paused(self, wait_seconds: float = 300.0) -> None:
         if self.paused:
             try:
-                await asyncio.wait_for(self._resume.wait(), timeout=timeout)
+                await asyncio.wait_for(self._resume.wait(), timeout=wait_seconds)
             except TimeoutError:
                 self.cancelled = True
 

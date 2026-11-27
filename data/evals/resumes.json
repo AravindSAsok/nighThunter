@@ -1,0 +1,92 @@
+[
+  {
+    "id": "aarav_plain",
+    "text": "Aarav Menon\nSenior AI Engineer | aarav.menon@example.com | +91 90000 00000 | Kochi, India\n\nSummary\nSenior AI engineer with 7 years building production ML and LLM systems.\n\nExperience\nFable Software - Senior AI Engineer (2021 - Present)\n- Built a RAG assistant that cut support handling time by 35%\n- Led evaluation harness used by 4 teams\nNimbus Cloud - Machine Learning Engineer (2018 - 2021)\n- Shipped a churn model that improved retention by 8%\n\nSkills\nPython, PyTorch, LLM, RAG, FastAPI, Kubernetes\n\nEducation\nB.Tech Computer Science, NIT Calicut, 2014 - 2018\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "meera_backend",
+    "text": "Meera Iyer\nBackend Engineer\nmeera.iyer@example.com | Bengaluru\n\nExperience\nKite Systems - Backend Engineer (2020 - Present)\n- Migrated monolith to FastAPI services, p95 latency down 40%\n- PostgreSQL query tuning across 30 tables\n\nSkills: Python, FastAPI, PostgreSQL, Docker, Redis\n\nEducation\nB.E. Information Science, PES University, 2016 - 2020\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "rohit_data",
+    "text": "Rohit Sharma\nData Engineer | rohit.sharma@example.com | Pune\n\nExperience\nNorthwind Data - Data Engineer (2019 - Present)\n- Airflow pipelines processing 2 TB per day\n- dbt models for finance reporting\n\nSkills\nPython, SQL, Spark, Airflow, dbt, AWS\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "priya_mlops",
+    "text": "Priya Nair\nMLOps Engineer\npriya.nair@example.com | Hyderabad | 6 years\n\nExperience\nSaffron AI - MLOps Engineer (2020 - Present)\n- Kubernetes platform serving 40 models\n- Terraform modules for reproducible clusters\n\nSkills: Kubernetes, Terraform, AWS, Python, Prometheus\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "arjun_frontend",
+    "text": "Arjun Reddy\nFrontend Engineer\narjun.reddy@example.com | Remote, India\n\nExperience\nLumen Works - Frontend Engineer (2021 - Present)\n- React design system used by 12 products\n- TypeScript migration of 80k lines\n\nSkills: TypeScript, React, CSS, Vite, Testing Library\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "sneha_manager",
+    "text": "Sneha Kulkarni\nEngineering Manager\nsneha.kulkarni@example.com | Remote, India\n\nExperience\nAurora Labs - Engineering Manager (2020 - Present)\n- Grew team from 3 to 9 engineers, hired 6\n- Owned platform roadmap and delivery\n\nSkills: Leadership, Hiring, Python, Roadmapping\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "vikram_security",
+    "text": "Vikram Singh\nSecurity Engineer\nvikram.singh@example.com | Gurugram\n\nExperience\nOrbit Payments - Security Engineer (2019 - Present)\n- Ran AppSec reviews for 20 services\n- Built SAST pipeline reducing findings by 45%\n\nSkills: Python, AppSec, OWASP, Burp Suite, Threat Modelling\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "ananya_scientist",
+    "text": "Ananya Rao\nApplied Scientist\nananya.rao@example.com | Remote\n\nExperience\nHarbor AI - Applied Scientist (2021 - Present)\n- Causal inference for pricing, 3% revenue lift\n- Published 2 papers on evaluation\n\nSkills: Python, PyTorch, Statistics, Causal Inference\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "kabir_platform",
+    "text": "Kabir Malhotra\nPlatform Engineer\nkabir.malhotra@example.com | Remote, Europe\n\nExperience\nTessellate - Platform Engineer (2020 - Present)\n- Go services handling 20k rps\n- Kubernetes multi-region rollout\n\nSkills: Go, Kubernetes, AWS, gRPC\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "isha_llm",
+    "text": "Isha Verma\nLLM Engineer\nisha.verma@example.com | Remote\n\nExperience\nVela Health - LLM Engineer (2022 - Present)\n- Clinical summarisation with guardrails\n- RAG over 400k documents\n\nSkills: Python, LLM, RAG, PyTorch, Evaluation\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "deepak_junior",
+    "text": "Deepak Joshi\nJunior Software Engineer\ndeepak.joshi@example.com | Chennai\n\nExperience\nCobalt Cloud - Intern (2023 - 2024)\n- Wrote integration tests for billing API\n\nSkills: Python, Git, SQL\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "fatima_qa",
+    "text": "Fatima Sheikh\nQA Engineer\nfatima.sheikh@example.com | Remote\n\nExperience\nBright Future Staffing - QA Engineer (2021 - Present)\n- Automated 300 regression tests with Playwright\n- Reduced release defects by 30%\n\nSkills: Playwright, TypeScript, CI, Testing\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "nikhil_devops",
+    "text": "Nikhil Menon\nDevOps Engineer\nnikhil.menon@example.com | Kochi\n\nExperience\nCobalt Cloud - DevOps Engineer (2020 - Present)\n- ArgoCD rollout across 15 clusters\n- Cut deploy time from 40 to 6 minutes\n\nSkills: Kubernetes, ArgoCD, Terraform, AWS, Go\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "tara_product",
+    "text": "Tara Krishnan\nProduct Manager\ntara.krishnan@example.com | Bengaluru\n\nExperience\nVela Health - Product Manager (2021 - Present)\n- Launched patient intake flow used by 40 clinics\n- Owned roadmap for clinical NLP\n\nSkills: Roadmapping, SQL, Analytics, Stakeholders\n",
+    "expect_email": true,
+    "min_roles": 1
+  },
+  {
+    "id": "sameer_fullstack",
+    "text": "Sameer Gupta\nFull Stack Engineer\nsameer.gupta@example.com | Remote, India\n\nExperience\nKite Systems - Full Stack Engineer (2020 - Present)\n- Next.js dashboard used by 5k customers\n- FastAPI backend with 99.95% uptime\n\nSkills: TypeScript, React, Python, FastAPI, PostgreSQL\n",
+    "expect_email": true,
+    "min_roles": 1
+  }
+]

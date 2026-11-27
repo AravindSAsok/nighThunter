@@ -121,7 +121,7 @@ class Settings(BaseSettings):
     # yaml-derived
     weights: Weights = Field(default_factory=Weights)
     hunt: HuntSettings = Field(default_factory=HuntSettings)
-    source_toggles: dict[str, bool] = Field(default_factory=dict)
+    source_toggles: dict[str, Any] = Field(default_factory=dict)
     notify_toggles: dict[str, bool] = Field(default_factory=dict)
 
     # ------------------------------------------------------------------ paths
@@ -169,7 +169,7 @@ class Settings(BaseSettings):
             path.mkdir(parents=True, exist_ok=True)
 
     def provider_key(self, provider: str) -> str:
-        """First configured key for a provider (comma-separated pools supported)."""
+        """Next key for a provider, rotating through a comma-separated pool."""
         mapping = {
             "google": self.google_api_key, "groq": self.groq_api_key,
             "openrouter": self.openrouter_api_key, "cerebras": self.cerebras_api_key,
@@ -180,10 +180,20 @@ class Settings(BaseSettings):
             "ollama": self.ollama_base_url, "mock": "mock", "local": "local",
         }
         raw = mapping.get(provider, "")
-        return raw.split(",")[0].strip() if raw else ""
+        keys = [key.strip() for key in raw.split(",") if key.strip()]
+        if not keys:
+            return ""
+        if len(keys) == 1:
+            return keys[0]
+        turn = _KEY_TURNS.get(provider, 0)
+        _KEY_TURNS[provider] = turn + 1
+        return keys[turn % len(keys)]
 
     def source_enabled(self, source_id: str) -> bool:
         return bool(self.source_toggles.get(source_id, True))
+
+
+_KEY_TURNS: dict[str, int] = {}
 
 
 def _load_yaml() -> dict[str, Any]:
@@ -218,7 +228,10 @@ def build_settings() -> Settings:
             str(k): bool((v or {}).get("enabled", False))
             for k, v in raw["notifications"].items()
         }
-    settings = Settings(**payload)
+    # Documented precedence: environment / .env  >  nighthunter.yaml  >  defaults.
+    # Anything already present in the environment wins over the YAML file.
+    merged = {key: value for key, value in payload.items() if key.upper() not in os.environ}
+    settings = Settings(**merged)
     settings.ensure_dirs()
     return settings
 

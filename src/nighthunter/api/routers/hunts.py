@@ -14,7 +14,7 @@ from sqlmodel import select
 from ...agents.base import AgentContext
 from ...agents.copilot import CopilotAgent
 from ...core.config import Settings
-from ...core.db import session_scope
+from ...core.db import col, session_scope
 from ...core.events import BUS
 from ...core.models import AgentEvent, Briefing, Hunt, utcnow
 from ...graph.hunt_graph import HuntOptions, create_hunt, resume_hunt, run_hunt
@@ -59,13 +59,20 @@ async def start_hunt(payload: HuntRequest,
     return HuntResponse(hunt_id=hunt_id, status="running", options=options.public())
 
 
-@router.post("/hunts/demo", response_model=HuntResponse)
-async def start_demo(settings: Settings = Depends(settings_dep)) -> HuntResponse:
-    """Demo mode: bundled synthetic jobs and a fictional résumé, no network, no keys."""
+def _load_demo_resume() -> dict[str, Any] | None:
+    """Read the bundled fictional résumé (off the event loop)."""
     from pathlib import Path
 
     resume_path = Path(__file__).resolve().parents[4] / "data" / "demo" / "resume.json"
-    resume = json.loads(resume_path.read_text(encoding="utf-8")) if resume_path.exists() else None
+    if not resume_path.exists():
+        return None
+    return json.loads(resume_path.read_text(encoding="utf-8"))
+
+
+@router.post("/hunts/demo", response_model=HuntResponse)
+async def start_demo(settings: Settings = Depends(settings_dep)) -> HuntResponse:
+    """Demo mode: bundled synthetic jobs and a fictional résumé, no network, no keys."""
+    resume = await asyncio.to_thread(_load_demo_resume)
     options = HuntOptions(
         mode="A", is_demo=True, trigger="demo",
         prefs={"roles": ["Senior AI Engineer"], "locations": ["Remote - India"],
@@ -81,7 +88,7 @@ async def start_demo(settings: Settings = Depends(settings_dep)) -> HuntResponse
 @router.get("/hunts")
 async def list_hunts(limit: int = 20, settings: Settings = Depends(settings_dep)) -> list[dict]:
     with session_scope(settings) as session:
-        rows = session.exec(select(Hunt).order_by(Hunt.id.desc()).limit(limit)).all()
+        rows = session.exec(select(Hunt).order_by(col(Hunt.id).desc()).limit(limit)).all()
         return [{"id": h.id, "mode": h.mode, "status": h.status, "trigger": h.trigger,
                  "is_demo": h.is_demo, "summary": h.summary, "jobs_found": h.jobs_found,
                  "jobs_ranked": h.jobs_ranked,
@@ -133,7 +140,7 @@ async def cancel(hunt_id: int) -> dict:
 async def hunt_events(hunt_id: int, settings: Settings = Depends(settings_dep)) -> list[dict]:
     with session_scope(settings) as session:
         rows = session.exec(select(AgentEvent).where(AgentEvent.hunt_id == hunt_id)
-                            .order_by(AgentEvent.id.asc()).limit(2000)).all()
+                            .order_by(col(AgentEvent.id).asc()).limit(2000)).all()
         return [{"id": e.id, "agent": e.agent, "kind": e.kind, "message": e.message,
                  "data": e.data, "at": e.created_at.isoformat()} for e in rows]
 
@@ -164,7 +171,7 @@ async def event_stream(since: int = 0) -> StreamingResponse:
 @router.get("/briefings/latest")
 async def latest_briefing(settings: Settings = Depends(settings_dep)) -> dict:
     with session_scope(settings) as session:
-        row = session.exec(select(Briefing).order_by(Briefing.id.desc()).limit(1)).first()
+        row = session.exec(select(Briefing).order_by(col(Briefing.id).desc()).limit(1)).first()
         if row is None:
             return {"headline": "", "top_jobs": [], "apply_plan": [], "expiring": [],
                     "followups": [], "date": ""}

@@ -114,6 +114,9 @@ def assess_trust(job: dict[str, Any], now: datetime | None = None) -> TrustResul
         if re.search(pattern, text):
             result.ghost_flags.append(reason)
             result.ghost_score += 30
+    if not company or company in {"confidential", "unknown", "a client of ours"}:
+        result.ghost_flags.append("employer not disclosed")
+        result.ghost_score += 25
     if int(job.get("report_count") or 1) > 3:
         result.ghost_flags.append("reposted across multiple sources")
         result.ghost_score += 15

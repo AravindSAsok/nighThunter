@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from ..core.db import session_scope
+from ..core.db import col, session_scope
 from ..core.models import Job, JobScore
 from ..core.security import sanitize_untrusted
 from .base import BaseAgent
@@ -28,8 +28,8 @@ class CopilotAgent(BaseAgent):
         terms = [t for t in re.findall(r"[a-z]{3,}", message.lower()) if t not in stop]
         rows: list[dict[str, Any]] = []
         with session_scope(self.ctx.settings) as session:
-            jobs = (session.query(Job).filter(Job.closed_at.is_(None))
-                    .order_by(Job.id.desc()).limit(300).all())
+            jobs = (session.query(Job).filter(col(Job.closed_at).is_(None))
+                    .order_by(col(Job.id).desc()).limit(300).all())
             scores = {row.job_id: (row.score, row.bucket)
                       for row in session.query(JobScore).all()}
             for job in jobs:

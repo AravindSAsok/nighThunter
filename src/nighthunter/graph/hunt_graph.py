@@ -10,18 +10,23 @@ a heavyweight dependency that cannot be verified offline.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, cast
 
 from ..agents.base import AgentContext
+from ..agents.commander import CommanderAgent
 from ..agents.registry import build_agents
 from ..core.budgets import Budget
 from ..core.config import Settings, get_settings
-from ..core.db import init_db, session_scope
+from ..core.db import col, init_db, session_scope
 from ..core.logging import get_logger
 from ..core.models import Hunt, Job, JobScore, utcnow
 from ..pipeline.scoring import apply_learning_bias
 from .persistence import (
-    append_stage, finalize, save_artifacts, save_scores, upsert_jobs,
+    append_stage,
+    finalize,
+    save_artifacts,
+    save_scores,
+    upsert_jobs,
 )
 from .state import HuntState, cleanup_control, control_for, new_state
 
@@ -30,7 +35,7 @@ log = get_logger(__name__)
 STAGES = [
     "commander", "profile", "learner", "strategist", "scouts", "company_discovery",
     "normalizer", "triage", "ranker", "researcher", "tailor", "writer", "critic",
-    "tracker", "analyst", "copilot", "night_shift", "summary",
+    "coach", "tracker", "analyst", "copilot", "night_shift", "summary",
 ]
 
 
@@ -85,7 +90,7 @@ def _persist_profile(settings: Settings, state: HuntState) -> None:
             if json_resume:
                 profile.json_resume = json_resume
         if json_resume and json_resume.get("work"):
-            existing = session.query(Resume).filter(Resume.is_base.is_(True)).first()
+            existing = session.query(Resume).filter(col(Resume.is_base).is_(True)).first()
             if existing is None:
                 session.add(Resume(label="Base résumé", format="jsonresume",
                                    json_resume=json_resume, is_base=True))
@@ -94,8 +99,8 @@ def _persist_profile(settings: Settings, state: HuntState) -> None:
 def _load_persisted(settings: Settings, hunt_id: int) -> tuple[list[dict[str, Any]],
                                                               dict[str, dict[str, Any]]]:
     with session_scope(settings) as session:
-        jobs = session.query(Job).filter(Job.closed_at.is_(None)).all()
-        scores = session.query(JobScore).filter(JobScore.hunt_id == hunt_id).all()
+        jobs = session.query(Job).filter(col(Job.closed_at).is_(None)).all()
+        scores = session.query(JobScore).filter(col(JobScore.hunt_id) == hunt_id).all()
         job_rows = [{"id": job.id, "dedupe_hash": job.dedupe_hash, "title": job.title,
                      "company": job.company, "location": job.location,
                      "work_mode": job.work_mode, "countries": job.countries or [],
@@ -136,11 +141,11 @@ async def run_hunt(options: HuntOptions, settings: Settings | None = None,
                   "trigger": options.trigger, "prefs": options.prefs,
                   "json_resume": options.json_resume, "resume_bytes": options.resume_bytes,
                   "resume_filename": options.resume_filename,
-                  "tailor_top_k": options.tailor_top_k,  # type: ignore[typeddict-unknown-key]
-                  "writer_top_k": options.writer_top_k,  # type: ignore[typeddict-unknown-key]
-                  "coach_top_k": options.coach_top_k,  # type: ignore[typeddict-unknown-key]
-                  "intel_top_k": options.intel_top_k,  # type: ignore[typeddict-unknown-key]
-                  "tracker_top_k": options.tracker_top_k})  # type: ignore[typeddict-unknown-key]
+                  "tailor_top_k": options.tailor_top_k,
+                  "writer_top_k": options.writer_top_k,
+                  "coach_top_k": options.coach_top_k,
+                  "intel_top_k": options.intel_top_k,
+                  "tracker_top_k": options.tracker_top_k})
 
     start_index = STAGES.index(resume_from) if resume_from in STAGES else 0
     if start_index > STAGES.index("normalizer"):
@@ -174,12 +179,12 @@ async def run_hunt(options: HuntOptions, settings: Settings | None = None,
         # 1. plan
         if await stage("commander"):
             result = await agents["commander"].run(dict(state))
-            state.update({k: v for k, v in result.items() if v is not None})
+            state.update({k: v for k, v in result.items() if v is not None})  # type: ignore[typeddict-item]
         # 2. profile
         if await stage("profile"):
             result = await agents["profile"].run(dict(state))
             if result.get("profile"):
-                state["profile"] = result["profile"]  # type: ignore[typeddict-unknown-key]
+                state["profile"] = result["profile"]
                 state["mode"] = str(result.get("mode") or state.get("mode", "D"))
                 if not state.get("json_resume"):
                     state["json_resume"] = (result["profile"].get("json_resume") or {})
@@ -187,8 +192,8 @@ async def run_hunt(options: HuntOptions, settings: Settings | None = None,
         # 3. learner priors
         if await stage("learner"):
             result = await agents["learner"].run(dict(state))
-            state["query_priors"] = result.get("query_priors", {})  # type: ignore[typeddict-unknown-key]
-            state["bias"] = result.get("bias", {})  # type: ignore[typeddict-unknown-key]
+            state["query_priors"] = result.get("query_priors", {})
+            state["bias"] = result.get("bias", {})
         # 4. strategist
         if await stage("strategist"):
             result = await agents["strategist"].run(dict(state))
@@ -203,27 +208,27 @@ async def run_hunt(options: HuntOptions, settings: Settings | None = None,
         if await stage("company_discovery"):
             result = await agents["company_discovery"].run(dict(state))
             state["first_party_jobs"] = result.get("first_party_jobs", [])
-            state["boards"] = result.get("boards", [])  # type: ignore[typeddict-unknown-key]
+            state["boards"] = result.get("boards", [])
         # 7. normalize + dedupe + persist
         if await stage("normalizer"):
             result = await agents["normalizer"].run(dict(state))
             state["jobs"] = result.get("jobs", [])
-            state["dedupe"] = result.get("dedupe", {})  # type: ignore[typeddict-unknown-key]
+            state["dedupe"] = result.get("dedupe", {})
             stored, diff = upsert_jobs(settings, state["jobs"], is_demo=options.is_demo)
             state["jobs"] = stored
-            state["diff"] = diff  # type: ignore[typeddict-unknown-key]
+            state["diff"] = diff
         # 8. triage
         if await stage("triage"):
             result = await agents["triage"].run(dict(state))
             state["jobs"] = result.get("jobs", [])
-            state["triage"] = result.get("triage", {})  # type: ignore[typeddict-unknown-key]
+            state["triage"] = result.get("triage", {})
         # 9. rank (with learning bias, then one bounded replan if coverage is poor)
         if await stage("ranker"):
             result = await agents["ranker"].run(dict(state))
             state["jobs"] = result.get("jobs", state["jobs"])
             state["scores"] = result.get("scores", {})
             state["shortlist"] = result.get("shortlist", [])
-            bias = state.get("bias") or {}  # type: ignore[typeddict-item]
+            bias = state.get("bias") or {}
             if bias:
                 for index, job in enumerate(state["jobs"]):
                     key = str(job.get("dedupe_hash") or index)
@@ -235,7 +240,7 @@ async def run_hunt(options: HuntOptions, settings: Settings | None = None,
                 state["jobs"].sort(key=lambda j: -float(
                     state["scores"].get(str(j.get("dedupe_hash") or ""), {}).get("score", 0)))
                 _ = order
-            replan, reason = agents["commander"].should_replan(dict(state))
+            replan, reason = cast(CommanderAgent, agents["commander"]).should_replan(dict(state))
             if replan and not options.is_demo and int(state.get("replans", 0)) < 2:
                 state["replans"] = int(state.get("replans", 0)) + 1
                 ctx.emit("commander", "reasoning", f"Replanning because {reason}")
@@ -280,29 +285,33 @@ async def run_hunt(options: HuntOptions, settings: Settings | None = None,
                         "\n\n[Reviewer note: " + str(verdict.get("feedback", ""))[:200] + "]")
                 kept.append(artifact)
             state["artifacts"] = save_artifacts(settings, kept)
-        # 14. tracker
+        # 14. interview coach: prep pack for the top match
+        if await stage("coach"):
+            result = await agents["coach"].run(dict(state))
+            state["interview_prep"] = result.get("prep", [])
+        # 15. tracker
         if await stage("tracker"):
             result = await agents["tracker"].run(dict(state))
             state["tracker"] = result.get("tracker", {})
-            state["ics"] = result.get("ics", "")  # type: ignore[typeddict-unknown-key]
+            state["ics"] = result.get("ics", "")
         # 15. analyst
         if await stage("analyst"):
             result = await agents["analyst"].run(dict(state))
             state["analysis"] = result.get("analysis", {})
-            state["market"] = result.get("market", {})  # type: ignore[typeddict-unknown-key]
+            state["market"] = result.get("market", {})
         # 16. copilot summary (also proves the chat agent is wired into the system)
         if await stage("copilot"):
             result = await agents["copilot"].run({
                 "message": "Summarise the top matches and the single best next action.",
                 "scores": state.get("scores", {}), "hunt_id": hunt_id})
-            state["copilot"] = result  # type: ignore[typeddict-unknown-key]
+            state["copilot"] = result
         # 17. night shift / morning briefing
         if await stage("night_shift"):
             result = await agents["night_shift"].run(dict(state))
             state["briefing"] = result.get("briefing", {})
         # 18. commander summary
         if await stage("summary"):
-            summary = await agents["commander"].summarize(dict(state))
+            summary = await cast(CommanderAgent, agents["commander"]).summarize(dict(state))
             finalize(settings, hunt_id, status="done", summary=summary,
                      jobs_found=len(state.get("jobs") or []),
                      jobs_ranked=len(state.get("scores") or {}),
@@ -314,7 +323,7 @@ async def run_hunt(options: HuntOptions, settings: Settings | None = None,
                             "replans": state.get("replans", 0),
                             "mode": state.get("mode")})
             ctx.emit("commander", "done", summary, {"hunt_id": hunt_id})
-            state["summary"] = summary  # type: ignore[typeddict-unknown-key]
+            state["summary"] = summary
     except Exception as exc:  # never leave a hunt running silently
         log.exception("hunt %s failed", hunt_id)
         finalize(settings, hunt_id, status="failed", error=str(exc),
@@ -323,7 +332,7 @@ async def run_hunt(options: HuntOptions, settings: Settings | None = None,
         state["errors"] = [*(state.get("errors") or []), str(exc)]
     finally:
         cleanup_control(hunt_id)
-    state["budget"] = ctx.budget.snapshot()  # type: ignore[typeddict-unknown-key]
+    state["budget"] = ctx.budget.snapshot()
     state.pop("resume_bytes", None)
     return dict(state)
 

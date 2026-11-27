@@ -5,6 +5,7 @@ Agents never import a provider directly. Every call goes through here.
 
 from __future__ import annotations
 
+import contextlib
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -133,10 +134,9 @@ class LLMRouter:
 
     def _record(self, payload: dict[str, Any]) -> None:
         if callable(self.recorder):
-            try:
+            # never let telemetry break a call
+            with contextlib.suppress(Exception):
                 self.recorder(payload)
-            except Exception:  # never let telemetry break a call
-                pass
 
     # ----------------------------------------------------------------- public
     async def complete(

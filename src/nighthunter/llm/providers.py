@@ -5,8 +5,9 @@ Every provider exposes the same tiny surface so the router can try them in order
 
 from __future__ import annotations
 
-import httpx
 from dataclasses import dataclass
+
+import httpx
 
 TIMEOUT = httpx.Timeout(45.0, connect=10.0)
 

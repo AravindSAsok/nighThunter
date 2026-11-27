@@ -18,9 +18,9 @@ from rich.table import Table
 
 from . import __version__
 from .core.config import REPO_ROOT, get_settings, reset_settings_cache
-from .core.db import init_db, session_scope
+from .core.db import col, init_db, session_scope
 from .core.models import Application, Artifact, Job, JobScore, Resume
-from .doctor import format_checks, run_doctor
+from .doctor import run_doctor
 from .graph.hunt_graph import HuntOptions, run_hunt
 
 app = typer.Typer(add_completion=False, help="NightHunter - you sleep, NightHunter hunts.")
@@ -71,7 +71,7 @@ def init(force: bool = typer.Option(False, help="Overwrite existing config files
     with session_scope(settings) as session:
         from .core.models import Setting
 
-        session.add(Setting(key="preferences", value=json.dumps(prefs)))
+        session.add(Setting(key="preferences", value={"value": prefs}))
     console.print("[green]Wrote nighthunter.yaml and .env[/green] "
                   "(both gitignored). Add free API keys to .env when you want live LLMs.")
     console.print("Next: [bold]nighthunter doctor[/bold], then [bold]nighthunter demo[/bold]")
@@ -154,7 +154,7 @@ def hunt(mode: str = typer.Option("D", help="A, B, C or D"),
         json_resume, _ = parse_resume(resume.read_bytes(), resume.name)
     prefs = json.loads(prefs_file.read_text(encoding="utf-8")) if prefs_file else {}
     with session_scope(settings) as session:
-        base = session.query(Resume).filter(Resume.is_base.is_(True)).first()
+        base = session.query(Resume).filter(col(Resume.is_base).is_(True)).first()
         if base is not None and json_resume is None:
             json_resume = dict(base.json_resume)
     state = asyncio.run(run_hunt(HuntOptions(mode=mode, prefs=prefs,
@@ -198,7 +198,7 @@ def jobs(limit: int = 15, min_score: float = 0, bucket: str = "") -> None:
     """List the current job board."""
     settings = get_settings()
     with session_scope(settings) as session:
-        rows = session.query(Job).filter(Job.closed_at.is_(None)).all()
+        rows = session.query(Job).filter(col(Job.closed_at).is_(None)).all()
         scores = {row.job_id: row for row in session.query(JobScore).all()}
         table = Table(title="Job board")
         for column in ("ID", "Score", "Title", "Company", "Bucket", "Source"):
@@ -253,13 +253,13 @@ def tailor(job_id: int, fmt: str = typer.Option("pdf,docx,md", help="Export form
     from .agents.base import AgentContext
     from .agents.tailor import TailorAgent
     from .core.models import Job as JobModel
-    from .documents.truthfulness import GroundingReport
     from .documents.resume_render import export_resume
+    from .documents.truthfulness import GroundingReport
 
     settings = get_settings()
     with session_scope(settings) as session:
         job = session.get(JobModel, job_id)
-        base = session.query(Resume).filter(Resume.is_base.is_(True)).first()
+        base = session.query(Resume).filter(col(Resume.is_base).is_(True)).first()
         if job is None or base is None:
             console.print("[red]Need a stored job and a base résumé.[/red]")
             raise typer.Exit(code=1)

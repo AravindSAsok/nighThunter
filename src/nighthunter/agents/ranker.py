@@ -4,9 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import numpy as np
-
-from ..core.config import Weights
 from ..llm.embeddings import cosine, get_embedder
 from ..pipeline.scoring import _profile_skills, score_job
 from .base import BaseAgent
@@ -84,7 +81,7 @@ class RankerAgent(BaseAgent):
                     if flag and flag not in result["red_flags"]:
                         result["red_flags"].append(flag)
 
-        for job, result in preliminary:
+        for _job, result in preliminary:
             score = result["score"]
             if result.get("red_flags"):
                 result["bucket"] = "blocked" if score < 40 else result.get("bucket", "target")

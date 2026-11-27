@@ -11,11 +11,21 @@ from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 from sqlmodel import select
 
+from ... import __version__
 from ...agents.registry import AGENT_CLASSES
 from ...core.config import Settings, get_settings, reset_settings_cache
-from ...core.db import session_scope
+from ...core.db import col, session_scope
 from ...core.models import (
-    Application, Artifact, Feedback, Hunt, Job, JobScore, Resume, Setting, UserProfile, utcnow,
+    Application,
+    Artifact,
+    Feedback,
+    Hunt,
+    Job,
+    JobScore,
+    Resume,
+    Setting,
+    UserProfile,
+    utcnow,
 )
 from ...core.security import validate_upload
 from ...doctor import run_doctor
@@ -24,7 +34,6 @@ from ...llm.router import get_router
 from ...notify.dispatch import test_channel
 from ...sources.registry import get_registry
 from ..deps import require_token, settings_dep
-from ... import __version__
 
 router = APIRouter(prefix="/api/v1", tags=["system"])
 
@@ -69,7 +78,7 @@ async def sources(settings: Settings = Depends(settings_dep)) -> dict[str, Any]:
 def _disabled(settings: Settings) -> set[str]:
     with session_scope(settings) as session:
         row = session.get(Setting, "disabled_sources")
-        return set(json.loads(row.value) if row else [])
+        return set(row.value.get("ids", []) if row else [])
 
 
 class SourceToggle(BaseModel):
@@ -90,9 +99,9 @@ async def toggle_source(source_id: str, payload: SourceToggle,
     with session_scope(settings) as session:
         row = session.get(Setting, "disabled_sources")
         if row is None:
-            session.add(Setting(key="disabled_sources", value=json.dumps(sorted(disabled))))
+            session.add(Setting(key="disabled_sources", value={"ids": sorted(disabled)}))
         else:
-            row.value = json.dumps(sorted(disabled))
+            row.value = {"ids": sorted(disabled)}
     return {"id": source_id, "enabled": payload.enabled}
 
 
@@ -131,7 +140,9 @@ async def get_settings_route(settings: Settings = Depends(settings_dep)) -> dict
                               "ntfy": bool(settings.ntfy_topic), "email": bool(settings.smtp_host)}}
 
 
-def _loads(value: str) -> Any:
+def _loads(value: Any) -> Any:
+    if not isinstance(value, str):
+        return value
     try:
         return json.loads(value)
     except json.JSONDecodeError:
@@ -146,9 +157,9 @@ async def patch_settings(payload: SettingsPatch,
         for key, value in updates.items():
             row = session.get(Setting, key)
             if row is None:
-                session.add(Setting(key=key, value=json.dumps(value)))
+                session.add(Setting(key=key, value={"value": value}))
             else:
-                row.value = json.dumps(value)
+                row.value = {"value": value}
         if "prefs" in updates:
             profile = session.exec(select(UserProfile).limit(1)).first()
             if profile is not None:
@@ -161,7 +172,7 @@ async def patch_settings(payload: SettingsPatch,
 async def get_profile(settings: Settings = Depends(settings_dep)) -> dict[str, Any]:
     with session_scope(settings) as session:
         profile = session.exec(select(UserProfile).limit(1)).first()
-        resumes = session.exec(select(Resume).order_by(Resume.id.desc())).all()
+        resumes = session.exec(select(Resume).order_by(col(Resume.id).desc())).all()
         if profile is None:
             return {"mode": "D", "profile": {}, "resumes": []}
         return {"mode": profile.mode, "profile": profile.enriched or {},
@@ -205,9 +216,9 @@ async def save_profile(payload: ProfileBody,
 async def upload_resume(file: UploadFile = File(...),
                         settings: Settings = Depends(settings_dep)) -> dict[str, Any]:
     data = await file.read()
-    ok, reason = validate_upload(file.filename or "resume", len(data))
-    if not ok:
-        raise HTTPException(400, reason)
+    check = validate_upload(file.filename or "resume", len(data))
+    if not check.ok:
+        raise HTTPException(400, check.reason)
     json_resume, fmt = parse_resume(data, file.filename or "resume.txt")
     enriched = build_profile(json_resume)
     settings.ensure_dirs()
@@ -257,21 +268,20 @@ async def insights(settings: Settings = Depends(settings_dep)) -> dict[str, Any]
         feedback = [{"action": row.action} for row in session.exec(select(Feedback)).all()]
         hunts = [{"id": h.id, "status": h.status, "jobs_found": h.jobs_found,
                   "summary": h.summary}
-                 for h in session.exec(select(Hunt).order_by(Hunt.id.desc()).limit(10)).all()]
-    jobs = job_rows
-    skills = Counter(skill for job in jobs for skill in job["skills"])
-    sources = Counter(job["source"] for job in jobs)
+                 for h in session.exec(select(Hunt).order_by(col(Hunt.id).desc()).limit(10)).all()]
+    skills = Counter(skill for row in job_rows for skill in row["skills"])
+    sources = Counter(row["source"] for row in job_rows)
     salaries: dict[str, list[float]] = {}
-    for job in jobs:
-        if job["salary_min"] and job["salary_currency"]:
-            salaries.setdefault(job["salary_currency"], []).append(float(job["salary_min"]))
+    for row in job_rows:
+        if row["salary_min"] and row["salary_currency"]:
+            salaries.setdefault(row["salary_currency"], []).append(float(row["salary_min"]))
     bands = {currency: {"min": min(values), "median": sorted(values)[len(values) // 2],
                         "max": max(values), "n": len(values)}
              for currency, values in salaries.items()}
     funnel = Counter(application["stage"] for application in applications)
     buckets = Counter(score["bucket"] for score in scores)
     return {
-        "jobs": len(jobs),
+        "jobs": len(job_rows),
         "skills": [{"skill": skill, "count": count} for skill, count in skills.most_common(20)],
         "sources": [{"source": source, "jobs": count} for source, count in sources.most_common()],
         "salary_bands": bands,

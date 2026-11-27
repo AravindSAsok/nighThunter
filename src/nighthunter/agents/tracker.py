@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any
 
-from ..core.db import session_scope
+from ..core.db import col, session_scope
 from ..core.models import Application, utcnow
 from .base import BaseAgent
 
@@ -85,7 +85,7 @@ class TrackerAgent(BaseAgent):
         """Add one job to the pipeline (idempotent)."""
         with session_scope(self.ctx.settings) as session:
             existing = (session.query(Application)
-                        .filter(Application.job_id == job_id).first())
+                        .filter(col(Application.job_id) == job_id).first())
             if existing is not None:
                 return {"application_id": existing.id, "stage": existing.stage,
                         "created": False}
