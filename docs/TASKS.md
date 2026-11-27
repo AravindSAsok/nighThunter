@@ -31,7 +31,7 @@ Every task below was executed; the first unchecked/partial item is the resume po
       localhost bind, untrusted-text delimiting); `git log -p` reviewed for secrets.
 - [~] **DoD 10** Docs complete; RUNBOOK verified on Linux/macOS path in this VM. The Windows path is
       script-verified only (no Windows machine here) — PARTIAL.
-- [ ] **DoD 11** `docs/FINAL_REPORT.md` written; commits pushed. Push pending at last check (see PROGRESS).
+- [x] **DoD 11** `docs/FINAL_REPORT.md` written; all commits pushed to `main` (`b209b26`) and `v1.0.0` tagged.
 
 ## M0 — Foundation
 
@@ -119,7 +119,7 @@ Every task below was executed; the first unchecked/partial item is the resume po
 - [x] README with screenshots, SETUP-WINDOWS, RUNBOOK, ARCHITECTURE (Mermaid), AGENTS, SOURCES,
       PROVIDERS, EVALS, DECISIONS, TASKS, PROGRESS, FINAL_REPORT.
 - [x] Screenshots captured with the browser tool.
-- [ ] Tag `v1.0.0` and push (pending).
+- [x] Tag `v1.0.0` and push to origin `main` (`bbeeffd..b209b26`).
 
 ## M13 — Final audit
 

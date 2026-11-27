@@ -9,7 +9,7 @@ SSE API; CLI; MCP server; scheduler + Windows task installer; notifications; Rea
 served by FastAPI; golden-set evals; 136 tests; Alembic baseline; cross-platform scripts; CI;
 complete docs and screenshots.
 
-**Next.** Push the remaining commits and tag `v1.0.0`. Then the honest PARTIAL items in
+**Next.** Everything is pushed to `main` and tagged `v1.0.0` (`bbeeffd..b209b26`). Next are the honest PARTIAL items in
 `docs/TASKS.md`: per-connector respx fixtures, Vitest component tests + ESLint/Prettier, a real
 `doctor --live-sources` run and a Windows smoke test.
 
@@ -24,7 +24,8 @@ unverified on a real Windows box.
 Verify: `python scripts/verify.py`.
 
 **Commits.** `bbeeffd` initial · `e97f008` core hunt graph/API/CLI/MCP · `ba81516` tests + bug
-fixes · `2fb1907` scripts + CI. Docs/alembic/prompts committed in the release commit.
+fixes · `2fb1907` scripts + CI · `b209b26` docs + Alembic + prompt templates (tag `v1.0.0`),
+pushed to origin `main`.
 
 ## Resume protocol
 
